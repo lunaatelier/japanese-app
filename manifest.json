@@ -1,0 +1,17 @@
+{
+  "name": "일본어 학습 앱",
+  "short_name": "日本語",
+  "description": "N5 기초부터 시작하는 일본어 학습 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1a2e",
+  "theme_color": "#534AB7",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='24' fill='%23534AB7'/><text x='96' y='130' font-size='100' text-anchor='middle' fill='white'>日</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

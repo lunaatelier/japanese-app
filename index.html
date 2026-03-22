@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#534AB7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>にほんご — 일본어 학습</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 리셋 & 기본 ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --primary: #534AB7;
+      --primary-light: #7B74D4;
+      --primary-dark: #3D3590;
+      --primary-bg: #EEF0FF;
+      --correct: #3B6D11;
+      --correct-bg: #E8F5D9;
+      --wrong: #A32D2D;
+      --wrong-bg: #FFE8E8;
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --surface2: #F0F1F7;
+      --border: #E2E4EF;
+      --text: #1A1B2E;
+      --text-sub: #6B6E87;
+      --text-dim: #9A9CA9;
+      --tab-h: 72px;
+      --header-h: 56px;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: #C8CAE0;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    /* ===== 앱 컨테이너 ===== */
+    #app {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.15);
+    }
+
+    /* ===== 헤더 ===== */
+    .app-header {
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .header-xp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-bg);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .header-xp .xp-icon { font-size: 16px; }
+
+    .header-xp .xp-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ===== 탭 콘텐츠 영역 ===== */
+    .tab-views {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tab-view {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 20px 16px calc(var(--tab-h) + 16px);
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* ===== 하단 탭 네비게이션 ===== */
+    .bottom-nav {
+      height: var(--tab-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 8px 0;
+      color: var(--text-dim);
+      font-family: inherit;
+      transition: color 0.15s;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 40px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-item.active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .nav-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ===== 공통 카드 ===== */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    /* ===== 공통 버튼 ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      transition: all 0.15s;
+      user-select: none;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:active {
+      background: var(--primary-bg);
+      transform: scale(0.98);
+    }
+
+    .btn-correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 2px solid var(--correct);
+    }
+
+    .btn-wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 2px solid var(--wrong);
+    }
+
+    /* ===== 섹션 타이틀 ===== */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    /* ===== XP 바 ===== */
+    .xp-bar-wrap {
+      background: var(--surface2);
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 99px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ===== 배지 ===== */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-primary { background: var(--primary-bg); color: var(--primary); }
+    .badge-correct { background: var(--correct-bg); color: var(--correct); }
+    .badge-wrong   { background: var(--wrong-bg);   color: var(--wrong);   }
+
+    /* ===== 팝업 오버레이 ===== */
+    #popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .popup-bubble {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px 36px;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      transform: scale(0.6);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+      border: 3px solid var(--border);
+      pointer-events: none;
+    }
+
+    .popup-bubble.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .popup-bubble .popup-emoji {
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .popup-bubble .popup-msg {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .popup-bubble .popup-xp {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .popup-bubble.correct { border-color: var(--correct); }
+    .popup-bubble.wrong   { border-color: var(--wrong); }
+
+    /* ===== XP 획득 플로팅 텍스트 ===== */
+    .xp-float {
+      position: fixed;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      pointer-events: none;
+      z-index: 200;
+      animation: xpFloat 1s ease-out forwards;
+    }
+
+    @keyframes xpFloat {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-60px); opacity: 0; }
+    }
+
+    /* ===== 레벨업 팝업 ===== */
+    #levelup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(83, 74, 183, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    #levelup-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .levelup-card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 300px;
+      width: 90%;
+      transform: scale(0.7);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #levelup-overlay.show .levelup-card {
+      transform: scale(1);
+    }
+
+    .levelup-card .lv-emoji { font-size: 64px; line-height: 1; margin-bottom: 12px; }
+    .levelup-card .lv-title { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .levelup-card .lv-sub   { font-size: 15px; color: var(--text-sub); margin: 8px 0 24px; }
+
+    /* ===== 홈 탭 ===== */
+    .mascot-area {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+
+    .mascot-emoji {
+      font-size: 72px;
+      line-height: 1;
+      display: block;
+      margin-bottom: 12px;
+      animation: mascotBob 2.5s ease-in-out infinite;
+    }
+
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .mascot-msg {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mascot-sub {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .home-xp-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .xp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .xp-level-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .xp-numbers {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .streak-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .streak-fire { font-size: 20px; }
+
+    .streak-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mission-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .mission-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mission-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mission-item:last-child { border-bottom: none; }
+
+    .mission-icon {
+      font-size: 22px;
+      width: 36px;
+      text-align: center;
+    }
+
+    .mission-info { flex: 1; }
+
+    .mission-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .mission-prog {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .mission-check {
+      font-size: 22px;
+    }
+
+    .mission-item.done {
+      background: rgba(88, 204, 2, 0.07);
+    }
+
+    .mission-item.done .mission-name {
+      color: var(--primary);
+    }
+
+    /* ===== 일일 덱 UI ===== */
+    .daily-deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 2px 6px;
+    }
+    .daily-deck-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .daily-deck-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .daily-deck-remain {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      padding: 2px 0;
+    }
+    .daily-complete-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    .daily-complete-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .daily-complete-sub {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin: 4px 0;
+      line-height: 1.6;
+    }
+
+    /* ===== 단어 배치 시스템 ===== */
+    .batch-progress-row {
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 6px 4px 2px;
+      text-align: center;
+    }
+
+    .batch-unlock-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .batch-unlock-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .batch-unlock-sub {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .batch-unlock-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .batch-word-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 14px;
+    }
+
+    /* ===== placeholder (단어/회화 탭용) ===== */
+    .placeholder-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+      gap: 12px;
+    }
+    .placeholder-emoji { font-size: 56px; }
+    .placeholder-title { font-size: 20px; font-weight: 700; }
+    .placeholder-sub   { font-size: 15px; color: var(--text-sub); line-height: 1.6; }
+
+    /* ===== 가나 탭 — 서브 탭 ===== */
+    .kana-subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .kana-subtab {
+      flex: 1;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kana-subtab.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    /* ===== 가나 표 ===== */
+    .kana-type-switch {
+      display: flex;
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+
+    .kana-type-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kana-type-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .kana-table-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .kana-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .kana-table th {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 4px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kana-table td {
+      text-align: center;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .kana-table tr:last-child td { border-bottom: none; }
+    .kana-table td:last-child    { border-right: none; }
+
+    .kana-char {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+
+    .kana-read {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .kana-table td.empty { background: var(--surface2); }
+
+    /* ===== 구분 가이드 ===== */
+    .confuse-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .confuse-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+
+    .confuse-pair {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .confuse-char-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 64px;
+    }
+
+    .confuse-char {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .confuse-read {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .confuse-vs {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .confuse-tip {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .confuse-tip strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ===== 가나 퀴즈 ===== */
+    .quiz-start-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .quiz-start-icon { font-size: 56px; margin-bottom: 16px; }
+    .quiz-start-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .quiz-start-desc  { font-size: 14px; color: var(--text-sub); line-height: 1.6; margin-bottom: 24px; }
+
+    .quiz-progress-bar-wrap {
+      background: var(--surface2);
+      border-radius: 99px;
+      height: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-progress-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .quiz-char-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .quiz-char-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .quiz-char-badge.hira { background: #FFF3E0; color: #E65100; }
+    .quiz-char-badge.kata { background: #E3F2FD; color: #1565C0; }
+
+    .quiz-char {
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-choice {
+      height: 56px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-choice:active { transform: scale(0.96); }
+    .quiz-choice.correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+    .quiz-choice.wrong   { background: var(--wrong-bg);   border-color: var(--wrong);   color: var(--wrong);   }
+    .quiz-choice:disabled { cursor: default; }
+
+    .quiz-result-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .quiz-result-emoji  { font-size: 60px; margin-bottom: 12px; }
+    .quiz-result-title  { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .quiz-result-score  { font-size: 15px; color: var(--text-sub); margin-bottom: 8px; }
+    .quiz-result-xp     { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 24px; }
+
+    /* ===== 단어 플래시카드 ===== */
+    .word-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 36px 24px 28px;
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .word-category {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-bg);
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .word-jp {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .word-sub-row {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .word-kr {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .word-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 99px;
+    }
+
+    .word-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .word-btn {
+      height: 60px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s;
+    }
+
+    .word-btn:active { transform: scale(0.96); }
+    .word-btn .btn-emoji { font-size: 20px; }
+
+    .word-btn:hover { border-color: var(--primary); }
+
+    .word-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .word-filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .word-filter-row::-webkit-scrollbar { display: none; }
+
+    .word-filter-btn {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .word-filter-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .word-session-result {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    /* ===== 회화 탭 ===== */
+    .scenario-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .scenario-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .scenario-card:active { transform: scale(0.98); }
+    .scenario-card.done { border-color: var(--correct); background: var(--correct-bg); }
+
+    .scenario-icon { font-size: 32px; flex-shrink: 0; }
+
+    .scenario-info { flex: 1; }
+    .scenario-title { font-size: 17px; font-weight: 700; }
+    .scenario-desc  { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+
+    .scenario-arrow { font-size: 18px; color: var(--text-dim); }
+
+    /* 대화 화면 */
+    .conv-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .conv-back {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface2);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .conv-title { font-size: 17px; font-weight: 700; }
+
+    .conv-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bubble-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .bubble-wrap.npc  { justify-content: flex-start; }
+    .bubble-wrap.player { justify-content: flex-end; }
+
+    .bubble-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--primary-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .bubble-body { max-width: 80%; }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .bubble-wrap.npc .bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble-wrap.player .bubble {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-wrap.player.correct .bubble { background: var(--correct); }
+    .bubble-wrap.player.wrong   .bubble { background: var(--wrong); }
+
+    .bubble-jp   { font-size: 18px; font-weight: 700; }
+    .bubble-sub  { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+    .bubble-kr   { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+
+    .conv-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .conv-choice {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .conv-choice:active  { transform: scale(0.98); }
+    .conv-choice.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+    .conv-choice.wrong   { border-color: var(--wrong);   background: var(--wrong-bg);   color: var(--wrong); }
+    .conv-choice:disabled { cursor: default; }
+
+    .conv-choice .choice-jp { font-size: 16px; }
+    .conv-choice .choice-kr { font-size: 12px; font-weight: 400; opacity: 0.7; }
+
+    .conv-result {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    /* ===== 스크롤바 숨김 ===== */
+    .tab-view::-webkit-scrollbar { display: none; }
+    .tab-view { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 헤더 -->
+  <header class="app-header">
+    <span class="header-title" id="header-title">오늘의 학습</span>
+    <div class="header-xp">
+      <span class="xp-icon">⚡</span>
+      <span class="xp-val" id="header-xp-val">0 XP</span>
+    </div>
+  </header>
+
+  <!-- 탭 뷰 -->
+  <div class="tab-views">
+
+    <!-- 홈 탭 -->
+    <div class="tab-view active" id="view-home">
+      <div class="mascot-area">
+        <span class="mascot-emoji">🦊</span>
+        <p class="mascot-msg" id="mascot-msg">오늘도 화이팅이야!</p>
+        <p class="mascot-sub" id="mascot-sub">매일 조금씩, 꾸준히 하면 돼</p>
+      </div>
+
+      <!-- XP / 레벨 / 스트릭 -->
+      <div class="home-xp-card">
+        <div class="xp-row">
+          <span class="xp-level-badge" id="lv-badge">Lv.1</span>
+          <span class="xp-numbers"><span id="xp-cur">0</span> / 300 XP</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-fill" id="xp-bar" style="width: 0%"></div>
+        </div>
+        <div class="streak-row">
+          <span class="streak-fire">🔥</span>
+          <span class="streak-text" id="streak-text">연속 0일 학습 중</span>
+        </div>
+      </div>
+
+      <!-- 오늘의 미션 -->
+      <div class="mission-card">
+        <div class="mission-header">
+          <span class="mission-title">📋 오늘의 미션</span>
+        </div>
+        <div class="mission-item" id="mission-word">
+          <span class="mission-icon">📖</span>
+          <div class="mission-info">
+            <div class="mission-name">단어 플래시카드</div>
+            <div class="mission-prog" id="mission-word-prog">0 / 10 카드</div>
+          </div>
+          <span class="mission-check" id="mission-word-check">⬜</span>
+        </div>
+        <div class="mission-item" id="mission-conv">
+          <span class="mission-icon">📝</span>
+          <div class="mission-info">
+            <div class="mission-name">문법 퀴즈</div>
+            <div class="mission-prog" id="mission-conv-prog">0 / 1 PART 완료</div>
+          </div>
+          <span class="mission-check" id="mission-conv-check">⬜</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 가나 탭 -->
+    <div class="tab-view" id="view-kana">
+      <!-- 서브 탭 -->
+      <div class="kana-subtabs">
+        <button class="kana-subtab active" data-ksubtab="table" onclick="switchKanaSubtab('table')">📋 표 보기</button>
+        <button class="kana-subtab"        data-ksubtab="quiz"  onclick="switchKanaSubtab('quiz')">🎯 퀴즈</button>
+      </div>
+
+      <!-- 표 보기 -->
+      <div id="kana-table-view">
+        <div class="kana-type-switch">
+          <button class="kana-type-btn active" onclick="switchKanaType('hira')">히라가나 あ</button>
+          <button class="kana-type-btn"        onclick="switchKanaType('kata')">가타카나 ア</button>
+        </div>
+        <div id="kana-table-container"></div>
+
+        <!-- 헷갈리는 글자 구분 -->
+        <p class="confuse-section-title">🔍 헷갈리기 쉬운 글자</p>
+        <div id="confuse-container"></div>
+      </div>
+
+      <!-- 퀴즈 -->
+      <div id="kana-quiz-view" style="display:none;">
+        <div id="kana-quiz-content"></div>
+      </div>
+    </div>
+
+    <!-- 단어 탭 -->
+    <div class="tab-view" id="view-word">
+      <div id="word-content"></div>
+    </div>
+
+    <!-- 회화 탭 -->
+    <div class="tab-view" id="view-conv">
+      <div id="conv-content"></div>
+    </div>
+
+  </div><!-- /tab-views -->
+
+  <!-- 하단 탭 네비게이션 -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">홈</span>
+    </button>
+    <button class="nav-item" data-tab="kana">
+      <span class="nav-icon">🔤</span>
+      <span class="nav-label">가나</span>
+    </button>
+    <button class="nav-item" data-tab="word">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">단어</span>
+    </button>
+    <button class="nav-item" data-tab="conv">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">문법</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- 정답/오답 팝업 -->
+<div id="popup-overlay">
+  <div class="popup-bubble" id="popup-bubble">
+    <div class="popup-emoji" id="popup-emoji">🎉</div>
+    <div class="popup-msg" id="popup-msg">정답!</div>
+    <div class="popup-xp" id="popup-xp"></div>
+  </div>
+</div>
+
+<!-- 레벨업 팝업 -->
+<div id="levelup-overlay">
+  <div class="levelup-card">
+    <div class="lv-emoji">🎊</div>
+    <div class="lv-title" id="lv-title">레벨업!</div>
+    <div class="lv-sub" id="lv-sub">Lv.2 달성!</div>
+    <button class="btn btn-primary" onclick="closeLevelup()">계속 공부하기</button>
+  </div>
+</div>
+
+<script>
+  // ===== 상수 =====
+  const XP_PER_LEVEL = 300;
+  const TABS = ['home', 'kana', 'word', 'conv'];
+  const TAB_TITLES = {
+    home: '오늘의 학습',
+    kana: '가나 학습',
+    word: '단어 플래시카드',
+    conv: '문법 학습',
+  };
+  // 시간대별 인사 메시지 함수
+  function getMascotByTime() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 12)  return ['おはよう! 좋은 아침이야 🌅', '아침부터 공부하다니, 멋진걸?'];
+    if (h >= 12 && h < 18) return ['こんにちは! 오늘도 파이팅 ☀️', '점심 먹고 졸리겠지만 조금만 해봐!'];
+    if (h >= 18 && h < 22) return ['こんばんは! 저녁 공부 시작이야 🌙', '하루 마무리를 일본어로!'];
+    return ['밤에도 공부하다니 すごい! 🦊', '오늘 하루도 수고했어, 조금만 더!'];
+  }
+  const MASCOT_MSGS = [
+    getMascotByTime(),
+    ['잘하고 있어! 👏', '오늘 미션 완료까지 조금만 더'],
+    ['열심히 하는 거 다 보여! 🌟', '이 속도면 N5 금방 마스터하겠는걸?'],
+    ['오늘 미션 완료! 최고야 🎉', '내일도 이렇게 해줘, 약속이야?'],
+  ];
+  const CORRECT_REACTIONS = [
+    { emoji: '🎉', msg: '정답!', },
+    { emoji: '✨', msg: '완벽해!', },
+    { emoji: '🔥', msg: '불타오르네!', },
+    { emoji: '💯', msg: '100점!', },
+    { emoji: '🌟', msg: '대단한걸!', },
+    { emoji: '🦊', msg: 'すごい!', },
+  ];
+  const WRONG_REACTIONS = [
+    { emoji: '😅', msg: '아깝다! 다시 해봐', },
+    { emoji: '💪', msg: '괜찮아, 다음엔 맞출 거야!', },
+    { emoji: '🤔', msg: '조금만 더 집중해봐', },
+    { emoji: '😤', msg: '이번엔 틀렸지만... 다음엔!', },
+  ];
+
+  // ===== 상태 =====
+  let state = loadState();
+
+  function loadState() {
+    const saved = localStorage.getItem('nihongo_state');
+    const today = getToday();
+    const defaults = {
+      xp: 0,
+      level: 1,
+      streak: 0,
+      lastDate: null,
+      today: today,
+      missionWord: 0,
+      missionConv: 0,
+    };
+    if (!saved) return defaults;
+    const s = { ...defaults, ...JSON.parse(saved) };
+    // 날짜 바뀌면 미션 초기화
+    if (s.today !== today) {
+      // 연속 학습 계산
+      const yesterday = getYesterday();
+      if (s.lastDate === yesterday) {
+        s.streak += 1;
+      } else if (s.lastDate !== today) {
+        s.streak = 0;
+      }
+      s.today = today;
+      s.missionWord = 0;
+      s.missionConv = 0;
+    }
+    return s;
+  }
+
+  function saveState() {
+    localStorage.setItem('nihongo_state', JSON.stringify(state));
+  }
+
+  function getToday() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getYesterday() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // ===== XP 추가 =====
+  function addXP(amount, x, y) {
+    state.xp += amount;
+    if (!state.lastDate) state.lastDate = getToday();
+
+    // 레벨업 체크
+    if (state.xp >= XP_PER_LEVEL) {
+      state.xp -= XP_PER_LEVEL;
+      state.level += 1;
+      saveState();
+      updateUI();
+      showLevelup();
+      return;
+    }
+
+    saveState();
+    updateUI();
+
+    // XP 플로팅 텍스트
+    if (x !== undefined && y !== undefined) {
+      showXPFloat(`+${amount} XP`, x, y);
+    }
+  }
+
+  function showXPFloat(text, x, y) {
+    const el = document.createElement('div');
+    el.className = 'xp-float';
+    el.textContent = text;
+    el.style.left = x + 'px';
+    el.style.top  = y + 'px';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+
+  // ===== UI 업데이트 =====
+  function updateUI() {
+    const pct = (state.xp / XP_PER_LEVEL * 100).toFixed(1);
+    document.getElementById('xp-bar').style.width = pct + '%';
+    document.getElementById('xp-cur').textContent = state.xp;
+    document.getElementById('header-xp-val').textContent = state.xp + ' XP';
+    document.getElementById('lv-badge').textContent = 'Lv.' + state.level;
+
+    // 스트릭
+    const s = state.streak;
+    document.getElementById('streak-text').textContent =
+      s > 0 ? `연속 ${s}일 학습 중 🔥` : '오늘 첫 학습이야!';
+
+    // 미션
+    const wordDone = state.missionWord >= 10;
+    const convDone = state.missionConv >= 1;
+    document.getElementById('mission-word-prog').textContent = `${Math.min(state.missionWord, 10)} / 10 카드`;
+    document.getElementById('mission-conv-prog').textContent = `${state.missionConv} / 1 PART 완료`;
+    document.getElementById('mission-word-check').textContent = wordDone ? '✅' : '⬜';
+    document.getElementById('mission-conv-check').textContent = convDone ? '✅' : '⬜';
+    document.getElementById('mission-word').classList.toggle('done', wordDone);
+    document.getElementById('mission-conv').classList.toggle('done', convDone);
+
+    // 마스코트 메시지
+    const doneCnt = [wordDone, convDone].filter(Boolean).length;
+    let msg;
+    if (doneCnt === 0) {
+      msg = getMascotByTime();
+    } else {
+      msg = MASCOT_MSGS[Math.min(doneCnt, MASCOT_MSGS.length - 1)];
+    }
+    document.getElementById('mascot-msg').textContent = msg[0];
+    document.getElementById('mascot-sub').textContent = msg[1];
+  }
+
+  // ===== 팝업 =====
+  let popupTimer = null;
+
+  function showPopup(type, xp) {
+    const bubble = document.getElementById('popup-bubble');
+    const reactions = type === 'correct' ? CORRECT_REACTIONS : WRONG_REACTIONS;
+    const r = reactions[Math.floor(Math.random() * reactions.length)];
+
+    bubble.className = 'popup-bubble ' + type;
+    document.getElementById('popup-emoji').textContent = r.emoji;
+    document.getElementById('popup-msg').textContent = r.msg;
+    document.getElementById('popup-xp').textContent = xp ? `+${xp} XP` : '';
+
+    bubble.classList.add('show');
+
+    if (popupTimer) clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => {
+      bubble.classList.remove('show');
+    }, 1200);
+  }
+
+  function showLevelup() {
+    const ov = document.getElementById('levelup-overlay');
+    document.getElementById('lv-title').textContent = '레벨업! 🎊';
+    document.getElementById('lv-sub').textContent = `Lv.${state.level} 달성했어!`;
+    ov.classList.add('show');
+  }
+
+  function closeLevelup() {
+    document.getElementById('levelup-overlay').classList.remove('show');
+  }
+
+  // ===== 탭 전환 =====
+  function switchTab(tab) {
+    TABS.forEach(t => {
+      document.getElementById('view-' + t).classList.toggle('active', t === tab);
+    });
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.tab === tab);
+    });
+    document.getElementById('header-title').textContent = TAB_TITLES[tab];
+  }
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // ===========================
+  // ===== 가나 탭 =====
+  // ===========================
+
+  // ----- 데이터 -----
+  const HIRAGANA = [
+    ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+    ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+    ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+    ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+    ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+    ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+    ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+    ['や','ya'],null,['ゆ','yu'],null,['よ','yo'],
+    ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+    ['わ','wa'],null,null,null,['を','wo'],
+    ['ん','n'],null,null,null,null,
+  ];
+
+  const KATAKANA = [
+    ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],
+    ['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+    ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],
+    ['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+    ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],
+    ['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+    ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],
+    ['ヤ','ya'],null,['ユ','yu'],null,['ヨ','yo'],
+    ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],
+    ['ワ','wa'],null,null,null,['ヲ','wo'],
+    ['ン','n'],null,null,null,null,
+  ];
+
+  const ROWS = ['あ행','か행','さ행','た행','な행','は행','ま행','や행','ら행','わ행','ん'];
+  const COLS = ['a','i','u','e','o'];
+
+  const CONFUSE_PAIRS = [
+    {
+      a: ['シ','shi'], b: ['ツ','tsu'], type: 'kata',
+      tip: '<strong>シ(shi)</strong>는 점 2개가 왼쪽 아래→오른쪽 위 방향으로 세로로 배치돼. <strong>ツ(tsu)</strong>는 점 2개가 가로로 나란히 있어. 시(詩)는 세로, 쓰는 가로 — 이렇게 기억해봐!'
+    },
+    {
+      a: ['ソ','so'], b: ['ン','n'], type: 'kata',
+      tip: '<strong>ソ(so)</strong>는 짧은 획이 위에서 시작해서 오른쪽으로 흘러내려. <strong>ン(n)</strong>은 점이 오른쪽 위에 있고 획이 왼쪽 아래로 꺾여. ソ는 부드럽게 아래로, ン은 꺾인다고 기억해!'
+    },
+    {
+      a: ['ノ','no'], b: ['メ','me'], type: 'kata',
+      tip: '<strong>ノ(no)</strong>는 단순한 사선 하나야. <strong>メ(me)</strong>는 X자처럼 두 획이 교차해. 획 수로 구분하면 쉬워!'
+    },
+    {
+      a: ['わ','wa'], b: ['ね','ne'], type: 'hira',
+      tip: '<strong>わ(wa)</strong>는 오른쪽 아래 부분이 단순한 곡선으로 끝나. <strong>ね(ne)</strong>는 오른쪽 아래에서 안쪽으로 한 번 더 돌아가는 고리가 있어. 고리 있으면 ね!'
+    },
+    {
+      a: ['ぬ','nu'], b: ['め','me'], type: 'hira',
+      tip: '<strong>ぬ(nu)</strong>는 오른쪽에 작은 고리가 있고 끝에 짧은 획이 튀어나와. <strong>め(me)</strong>는 왼쪽 획이 더 직선적이고 고리가 더 열려 있어.'
+    },
+    {
+      a: ['る','ru'], b: ['ろ','ro'], type: 'hira',
+      tip: '<strong>る(ru)</strong>는 아래에 작은 고리(꼬리)가 있어. <strong>ろ(ro)</strong>는 꼬리 없이 선이 그냥 끝나. 꼬리 있으면 る!'
+    },
+  ];
+
+  // ----- 표 그리기 -----
+  let currentKanaType = 'hira';
+
+  function renderKanaTable() {
+    const data = currentKanaType === 'hira' ? HIRAGANA : KATAKANA;
+    let html = '<div class="kana-table-wrap"><table class="kana-table"><thead><tr><th></th>';
+    COLS.forEach(c => { html += `<th>${c}</th>`; });
+    html += '</tr></thead><tbody>';
+    for (let row = 0; row < 11; row++) {
+      html += `<tr><th>${ROWS[row]}</th>`;
+      for (let col = 0; col < 5; col++) {
+        const item = data[row * 5 + col];
+        if (item) {
+          html += `<td><span class="kana-char">${item[0]}</span><span class="kana-read">${item[1]}</span></td>`;
+        } else {
+          html += `<td class="empty"></td>`;
+        }
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table></div>';
+    document.getElementById('kana-table-container').innerHTML = html;
+  }
+
+  function renderConfuseCards() {
+    const show = currentKanaType === 'hira'
+      ? CONFUSE_PAIRS.filter(p => p.type === 'hira')
+      : CONFUSE_PAIRS.filter(p => p.type === 'kata');
+
+    let html = '';
+    show.forEach(p => {
+      html += `
+        <div class="confuse-card">
+          <div class="confuse-pair">
+            <div class="confuse-char-box">
+              <span class="confuse-char">${p.a[0]}</span>
+              <span class="confuse-read">${p.a[1]}</span>
+            </div>
+            <span class="confuse-vs">vs</span>
+            <div class="confuse-char-box">
+              <span class="confuse-char">${p.b[0]}</span>
+              <span class="confuse-read">${p.b[1]}</span>
+            </div>
+          </div>
+          <p class="confuse-tip">${p.tip}</p>
+        </div>`;
+    });
+    document.getElementById('confuse-container').innerHTML = html || '<p style="color:var(--text-dim);font-size:14px;">이 카나에는 구분 가이드가 준비 중이야!</p>';
+  }
+
+  function switchKanaType(type) {
+    currentKanaType = type;
+    document.querySelectorAll('.kana-type-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', (i === 0 && type === 'hira') || (i === 1 && type === 'kata'));
+    });
+    renderKanaTable();
+    renderConfuseCards();
+  }
+
+  // ----- 서브 탭 전환 -----
+  function switchKanaSubtab(tab) {
+    document.querySelectorAll('.kana-subtab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.ksubtab === tab);
+    });
+    document.getElementById('kana-table-view').style.display = tab === 'table' ? 'block' : 'none';
+    document.getElementById('kana-quiz-view').style.display  = tab === 'quiz'  ? 'block' : 'none';
+    if (tab === 'quiz' && !kanaQuiz.started) {
+      renderKanaQuizStart();
+    }
+  }
+
+  // ----- 퀴즈 로직 -----
+  const kanaQuiz = {
+    started: false,
+    mode: 'hira',       // 'hira' | 'kata' | 'all'
+    pool: [],           // 선택한 글자 풀 (고정)
+    queue: [],          // 현재 남은 큐
+    current: null,
+    answered: false,
+    round: 1,
+    correctInRound: 0,  // 이번 라운드 정답 수
+    wrongInRound: 0,    // 이번 라운드 오답 수
+  };
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function getAllKana() {
+    const all = [];
+    HIRAGANA.forEach(item => { if (item) all.push({ char: item[0], read: item[1], type: 'hira' }); });
+    KATAKANA.forEach(item => { if (item) all.push({ char: item[0], read: item[1], type: 'kata' }); });
+    return all;
+  }
+
+  function getKanaPool(mode) {
+    const all = getAllKana();
+    if (mode === 'hira') return all.filter(k => k.type === 'hira');
+    if (mode === 'kata') return all.filter(k => k.type === 'kata');
+    return all;
+  }
+
+  function getChoices(correct, pool) {
+    const wrong = pool.filter(k => k.read !== correct.read);
+    shuffle(wrong);
+    const choices = [correct, ...wrong.slice(0, 3)];
+    return shuffle(choices);
+  }
+
+  function renderKanaQuizStart() {
+    document.getElementById('kana-quiz-content').innerHTML = `
+      <div class="quiz-start-card">
+        <div class="quiz-start-icon">🎯</div>
+        <div class="quiz-start-title">가나 퀴즈</div>
+        <div class="quiz-start-desc">
+          모드를 선택해봐.<br>
+          글자 전체를 한 바퀴 돌면 자동으로<br>다음 라운드가 시작돼!
+        </div>
+        <button class="btn btn-primary" onclick="startKanaQuiz('hira')" style="margin-bottom:10px">
+          히라가나만 (46자)
+        </button>
+        <button class="btn btn-primary" onclick="startKanaQuiz('kata')" style="margin-bottom:10px">
+          가타카나만 (46자)
+        </button>
+        <button class="btn btn-outline" onclick="startKanaQuiz('all')">
+          전체 섞어서 (92자)
+        </button>
+      </div>`;
+  }
+
+  function startKanaQuiz(mode) {
+    kanaQuiz.mode = mode;
+    kanaQuiz.pool = getKanaPool(mode);
+    kanaQuiz.started = true;
+    kanaQuiz.round = 1;
+    kanaQuiz.correctInRound = 0;
+    kanaQuiz.wrongInRound = 0;
+    kanaQuiz.queue = shuffle([...kanaQuiz.pool]);
+    nextKanaQuestion();
+  }
+
+  function nextKanaQuestion() {
+    // 큐가 비면 한 바퀴 완료 → 라운드 결과 보여주고 자동 재시작
+    if (kanaQuiz.queue.length === 0) {
+      renderKanaRoundResult();
+      return;
+    }
+    kanaQuiz.current = kanaQuiz.queue.shift();
+    kanaQuiz.answered = false;
+
+    const done = kanaQuiz.pool.length - kanaQuiz.queue.length - 1;
+    const pct = (done / kanaQuiz.pool.length * 100).toFixed(0);
+    const typeBadge = kanaQuiz.current.type === 'hira'
+      ? '<span class="quiz-char-badge hira">히라가나</span>'
+      : '<span class="quiz-char-badge kata">가타카나</span>';
+
+    const choices = getChoices(kanaQuiz.current, kanaQuiz.pool);
+    let choicesBtns = '';
+    choices.forEach((c, i) => {
+      choicesBtns += `<button class="quiz-choice" id="qc-${i}" onclick="answerKana(${i}, '${c.read}')">${c.read}</button>`;
+    });
+
+    const modeName = kanaQuiz.mode === 'hira' ? '히라가나' : kanaQuiz.mode === 'kata' ? '가타카나' : '전체';
+
+    document.getElementById('kana-quiz-content').innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:13px;color:var(--text-sub);font-weight:700;">${modeName} · ${kanaQuiz.round}라운드</span>
+        <span style="font-size:13px;color:var(--text-sub);">${done} / ${kanaQuiz.pool.length}</span>
+      </div>
+      <div class="quiz-progress-bar-wrap" style="margin-bottom:20px;">
+        <div class="quiz-progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="quiz-char-card">
+        ${typeBadge}
+        <div class="quiz-char">${kanaQuiz.current.char}</div>
+      </div>
+      <div class="quiz-choices">${choicesBtns}</div>
+      <button class="btn btn-outline" style="margin-top:4px;" onclick="renderKanaQuizStart()">모드 변경</button>`;
+
+  }
+
+  function answerKana(idx, read) {
+    if (kanaQuiz.answered) return;
+    kanaQuiz.answered = true;
+
+    const correct = kanaQuiz.current.read;
+    const isCorrect = read === correct;
+
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById('qc-' + i);
+      if (!btn) continue;
+      btn.disabled = true;
+      if (btn.textContent === correct) btn.classList.add('correct');
+      else if (i === idx && !isCorrect) btn.classList.add('wrong');
+    }
+
+    if (isCorrect) {
+      kanaQuiz.correctInRound++;
+      showPopup('correct', 0);
+    } else {
+      kanaQuiz.wrongInRound++;
+      showPopup('wrong', 0);
+      // 오답 → 큐 뒤에 다시 추가
+      kanaQuiz.queue.push(kanaQuiz.current);
+    }
+
+    setTimeout(nextKanaQuestion, 900);
+  }
+
+  function renderKanaRoundResult() {
+    const total = kanaQuiz.pool.length;
+    const acc = Math.round(kanaQuiz.correctInRound / (kanaQuiz.correctInRound + kanaQuiz.wrongInRound) * 100);
+    const emoji = acc >= 95 ? '🏆' : acc >= 80 ? '🌟' : acc >= 60 ? '👍' : '💪';
+    const modeName = kanaQuiz.mode === 'hira' ? '히라가나' : kanaQuiz.mode === 'kata' ? '가타카나' : '전체';
+
+    document.getElementById('kana-quiz-content').innerHTML = `
+      <div class="quiz-result-card">
+        <div class="quiz-result-emoji">${emoji}</div>
+        <div class="quiz-result-title">${kanaQuiz.round}라운드 완료!</div>
+        <div class="quiz-result-score">${modeName} ${total}자 · 정확도 ${acc}%</div>
+        <div class="quiz-result-score" style="margin-top:4px;">틀린 횟수 ${kanaQuiz.wrongInRound}번</div>
+        <div style="margin:20px 0 10px;">
+          <button class="btn btn-primary" onclick="nextKanaRound()" style="margin-bottom:10px">
+            ${kanaQuiz.round + 1}라운드 시작
+          </button>
+          <button class="btn btn-outline" onclick="renderKanaQuizStart()">모드 변경</button>
+        </div>
+      </div>`;
+  }
+
+  function nextKanaRound() {
+    kanaQuiz.round++;
+    kanaQuiz.correctInRound = 0;
+    kanaQuiz.wrongInRound = 0;
+    kanaQuiz.queue = shuffle([...kanaQuiz.pool]);
+    nextKanaQuestion();
+  }
+
+  // ----- 가나 탭 초기화 -----
+  renderKanaTable();
+  renderConfuseCards();
+
+  // ===========================
+  // ===== 단어 탭 =====
+  // ===========================
+
+  // 히라가나/가타카나 → 로마자 변환
+  const KANA_ROM = {
+    'あ':'a','い':'i','う':'u','え':'e','お':'o',
+    'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+    'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+    'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+    'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+    'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+    'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+    'や':'ya','ゆ':'yu','よ':'yo',
+    'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+    'わ':'wa','を':'wo','ん':'n',
+    'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+    'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+    'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+    'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+    'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+    'きゃ':'kya','きゅ':'kyu','きょ':'kyo',
+    'しゃ':'sha','しゅ':'shu','しょ':'sho',
+    'ちゃ':'cha','ちゅ':'chu','ちょ':'cho',
+    'にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+    'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo',
+    'みゃ':'mya','みゅ':'myu','みょ':'myo',
+    'りゃ':'rya','りゅ':'ryu','りょ':'ryo',
+    'ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+    'じゃ':'ja','じゅ':'ju','じょ':'jo',
+    'びゃ':'bya','びゅ':'byu','びょ':'byo',
+    'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo',
+    'っ':'tsu',
+    'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o',
+    'カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko',
+    'サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so',
+    'タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to',
+    'ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no',
+    'ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho',
+    'マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo',
+    'ヤ':'ya','ユ':'yu','ヨ':'yo',
+    'ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro',
+    'ワ':'wa','ヲ':'wo','ン':'n','ー':'-',
+    'ガ':'ga','ギ':'gi','グ':'gu','ゲ':'ge','ゴ':'go',
+    'ザ':'za','ジ':'ji','ズ':'zu','ゼ':'ze','ゾ':'zo',
+    'ダ':'da','ヂ':'ji','ヅ':'zu','デ':'de','ド':'do',
+    'バ':'ba','ビ':'bi','ブ':'bu','ベ':'be','ボ':'bo',
+    'パ':'pa','ピ':'pi','プ':'pu','ペ':'pe','ポ':'po',
+    'ッ':'tsu',
+  };
+
+  function kanaToRomaji(str) {
+    return [...str].map(c => KANA_ROM[c] || c).join('-');
+  }
+
+  let wordData = [];
+  let wordFilter = '전체';
+  const wordSession = {
+    queue: [],
+    current: null,
+    round: 1,
+    doneInRound: 0,
+    todayDone: 0,
+  };
+
+  const WORD_FILTERS = ['전체', '동사', '형용사', '명사', '음식·음료', '시간', '부사', '위치·지시어', '인사·표현'];
+
+  // ===== 어려운 단어 관리 =====
+  function getHardWords() {
+    return JSON.parse(localStorage.getItem('hard_words') || '[]');
+  }
+  function addHardWord(jp) {
+    const hard = getHardWords();
+    if (!hard.includes(jp)) { hard.push(jp); localStorage.setItem('hard_words', JSON.stringify(hard)); }
+  }
+  function removeHardWord(jp) {
+    const hard = getHardWords().filter(w => w !== jp);
+    localStorage.setItem('hard_words', JSON.stringify(hard));
+  }
+
+  // ===== 일일 덱 =====
+  const DAILY_GOAL = 15;
+
+  function getDailyDeck() {
+    const today = getToday();
+    const saved = JSON.parse(localStorage.getItem('daily_deck') || 'null');
+    if (saved && saved.date === today) return saved;
+
+    // 새 날 — 덱 생성
+    const unlocked = getUnlockedWords();
+    const known    = getKnownWords();
+    const hard     = getHardWords();
+
+    // 1) 어려운 단어 우선 (unlocked 안에 있는 것만)
+    const hardJps = hard.filter(jp => unlocked.some(w => w.jp === jp));
+    // 2) 아직 안 본 단어 (known도 hard도 아닌 것)
+    const unseenJps = shuffle(
+      unlocked.filter(w => !known[w.jp] && !hard.includes(w.jp)).map(w => w.jp)
+    );
+    // 3) 채우기 — hard + unseen → 15개
+    const deckJps = [...hardJps, ...unseenJps].slice(0, DAILY_GOAL);
+    // 4) 15개 미만이면 known 중 복습용으로 보충
+    if (deckJps.length < DAILY_GOAL) {
+      const reviewJps = shuffle(
+        unlocked.filter(w => known[w.jp] && !deckJps.includes(w.jp)).map(w => w.jp)
+      );
+      deckJps.push(...reviewJps.slice(0, DAILY_GOAL - deckJps.length));
+    }
+
+    const deck = { date: today, words: deckJps, done: [] };
+    localStorage.setItem('daily_deck', JSON.stringify(deck));
+    return deck;
+  }
+
+  function saveDailyDeck(deck) {
+    localStorage.setItem('daily_deck', JSON.stringify(deck));
+  }
+
+  function getDailyRemaining() {
+    const deck    = getDailyDeck();
+    const unlocked = getUnlockedWords();
+    return deck.words
+      .filter(jp => !deck.done.includes(jp))
+      .map(jp => unlocked.find(w => w.jp === jp))
+      .filter(Boolean);
+  }
+
+  // ===== 단어 배치 시스템 =====
+  function getKnownWords() {
+    return JSON.parse(localStorage.getItem('word_known') || '{}');
+  }
+  function setWordKnown(jp) {
+    const known = getKnownWords();
+    known[jp] = true;
+    localStorage.setItem('word_known', JSON.stringify(known));
+  }
+  function getUnlockedBatch() {
+    return parseInt(localStorage.getItem('word_batch') || '1');
+  }
+  function getUnlockedWords() {
+    const batch = getUnlockedBatch();
+    return wordData.filter(w => (w.batch || 1) <= batch);
+  }
+  function getBatchWords(batchNum) {
+    return wordData.filter(w => (w.batch || 1) === batchNum);
+  }
+  function getBatchProgress(batchNum) {
+    const batchWords = getBatchWords(batchNum);
+    const known = getKnownWords();
+    const knownCount = batchWords.filter(w => known[w.jp]).length;
+    return { total: batchWords.length, known: knownCount };
+  }
+  function checkBatchUnlock() {
+    const batch = getUnlockedBatch();
+    const { total, known } = getBatchProgress(batch);
+    if (total === 0) return null;
+    if (known / total >= 0.8) {
+      const nextBatch = batch + 1;
+      const hasNext = wordData.some(w => w.batch === nextBatch);
+      if (hasNext) {
+        localStorage.setItem('word_batch', String(nextBatch));
+        return nextBatch;
+      }
+    }
+    return null;
+  }
+
+  // JSON 로드
+  fetch('words-n5.json')
+    .then(r => r.json())
+    .then(data => {
+      wordData = data;
+      renderWordContent();
+    })
+    .catch(() => {
+      document.getElementById('word-content').innerHTML = `
+        <div class="placeholder-area">
+          <span class="placeholder-emoji">⚠️</span>
+          <p class="placeholder-title">단어 파일을 불러오지 못했어</p>
+          <p class="placeholder-sub">서버를 통해 실행하고 있는지 확인해봐<br>(로컬 파일로 직접 열면 fetch가 안 돼)</p>
+        </div>`;
+    });
+
+  function getFilteredWords() {
+    if (wordFilter === '전체') return getUnlockedWords();
+    // 카테고리 탭은 배치 관계없이 해당 카테고리 전체 표시
+    return wordData.filter(w => w.category === wordFilter);
+  }
+
+  function renderFilterBar() {
+    return `<div class="word-filter-row">
+      ${WORD_FILTERS.map(f => `
+        <button class="word-filter-btn ${f === wordFilter ? 'active' : ''}"
+          onclick="setWordFilter('${f}')">${f}</button>
+      `).join('')}
+    </div>`;
+  }
+
+  function setWordFilter(f) {
+    wordFilter = f;
+    wordSession.round = 1;
+    wordSession.doneInRound = 0;
+    if (f === '전체') {
+      // 오늘의 덱 모드
+      wordSession.queue = [...getDailyRemaining()];
+    } else {
+      // 카테고리 전체 보기 모드
+      wordSession.queue = shuffle([...getFilteredWords()]);
+    }
+    renderWordCard();
+  }
+
+  function renderWordContent() {
+    wordSession.queue = wordFilter === '전체'
+      ? [...getDailyRemaining()]
+      : shuffle([...getFilteredWords()]);
+    renderWordCard();
+  }
+
+  function renderWordCard() {
+    if (wordSession.queue.length === 0) {
+      if (wordFilter !== '전체') {
+        // 카테고리 모드: 한 바퀴 완료 후 다시 시작
+        wordSession.round++;
+        wordSession.queue = shuffle([...getFilteredWords()]);
+      } else {
+        renderWordDayComplete();
+        return;
+      }
+    }
+    wordSession.current = wordSession.queue.shift();
+    const w = wordSession.current;
+
+    const deck   = getDailyDeck();
+    const doneCount = deck.done.length;
+    const total  = deck.words.length;
+    const pct    = (doneCount / total * 100).toFixed(0);
+    const hard   = getHardWords();
+    const isHard = hard.includes(w.jp);
+
+    const romaji = kanaToRomaji(w.jp);
+    const subRow = w.kanji
+      ? `<div class="word-sub-row">${w.kanji} / ${romaji}</div>`
+      : `<div class="word-sub-row">${romaji}</div>`;
+
+    const isTodayMode = (wordFilter === '전체');
+    const headerHtml = isTodayMode
+      ? `<div class="daily-deck-header">
+           <span class="daily-deck-label">📅 오늘의 학습</span>
+           <span class="daily-deck-count">${doneCount} / ${total} 완료</span>
+         </div>
+         <div class="quiz-progress-bar-wrap" style="margin-bottom:4px;">
+           <div class="quiz-progress-bar-fill" style="width:${pct}%"></div>
+         </div>
+         <div class="daily-deck-remain">남은 단어 ${wordSession.queue.length + 1}개${isHard ? ' · <span style="color:#ff6b6b">복습 중 🔁</span>' : ''}</div>`
+      : `<div class="daily-deck-header">
+           <span class="daily-deck-label">📂 ${wordFilter}</span>
+           <span class="daily-deck-count">${wordSession.queue.length + 1}개 남음</span>
+         </div>`;
+
+    document.getElementById('word-content').innerHTML = `
+      ${renderFilterBar()}
+      ${headerHtml}
+      <div class="word-card">
+        <span class="word-category">${w.category}</span>
+        <div class="word-jp">${w.jp}</div>
+        ${subRow}
+        <div class="word-divider"></div>
+        <div class="word-kr">${w.kr}</div>
+      </div>
+      <div class="word-actions" style="grid-template-columns:1fr 1fr;">
+        <button class="word-btn" onclick="answerWord('hard')">
+          <span class="btn-emoji">😅</span>어려워
+        </button>
+        <button class="word-btn" onclick="answerWord('easy')">
+          <span class="btn-emoji">⭐</span>알았어!
+        </button>
+      </div>`;
+    initDragScroll('.word-filter-row');
+  }
+
+  function answerWord(difficulty) {
+    if (!wordSession.current) return;
+    const jp = wordSession.current.jp;
+
+    if (difficulty === 'hard') {
+      addHardWord(jp);
+      wordSession.queue.push(wordSession.current);
+      showPopup('wrong', 0);
+      setTimeout(renderWordCard, 500);
+    } else {
+      // 오늘 덱 완료 처리
+      const deck = getDailyDeck();
+      if (!deck.done.includes(jp)) deck.done.push(jp);
+      saveDailyDeck(deck);
+
+      removeHardWord(jp);
+      setWordKnown(jp);
+
+      const xp = 15;
+      wordSession.todayDone++;
+      state.missionWord = Math.min(wordSession.todayDone, 10);
+      const newBatch = checkBatchUnlock();
+      addXP(xp);
+      saveState();
+      updateUI();
+      showPopup('correct', xp);
+
+      if (newBatch) {
+        setTimeout(() => showBatchUnlock(newBatch), 600);
+      } else {
+        setTimeout(renderWordCard, 500);
+      }
+    }
+  }
+
+  function renderWordDayComplete() {
+    const hard = getHardWords();
+    const hardMsg = hard.length > 0
+      ? `<p class="daily-complete-sub">어려운 단어 <strong>${hard.length}개</strong>는 내일 먼저 나올게 🔁</p>`
+      : `<p class="daily-complete-sub">어려운 단어 없음! 완벽해 🌟</p>`;
+
+    document.getElementById('word-content').innerHTML = `
+      ${renderFilterBar()}
+      <div class="daily-complete-screen">
+        <div style="font-size:64px;margin-bottom:16px;">🎊</div>
+        <div class="daily-complete-title">오늘 학습 완료!</div>
+        <p class="daily-complete-sub">오늘 단어 ${getDailyDeck().words.length}개를 전부 봤어!</p>
+        ${hardMsg}
+        <button class="btn btn-primary" style="margin-top:24px;" onclick="renderWordContent()">
+          한 번 더 돌리기
+        </button>
+      </div>`;
+  }
+
+  function initDragScroll(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    let isDown = false, didDrag = false, startX, scrollLeft;
+    el.addEventListener('mousedown', e => {
+      isDown = true;
+      didDrag = false;
+      startX = e.pageX - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+      el.style.cursor = 'grabbing';
+    });
+    el.addEventListener('mouseleave', () => { isDown = false; el.style.cursor = ''; });
+    el.addEventListener('mouseup',    () => { isDown = false; el.style.cursor = ''; });
+    el.addEventListener('mousemove',  e => {
+      if (!isDown) return;
+      const x = e.pageX - el.offsetLeft;
+      const diff = x - startX;
+      if (Math.abs(diff) > 5) {
+        didDrag = true;
+        e.preventDefault();
+        el.scrollLeft = scrollLeft - diff;
+      }
+    });
+    el.addEventListener('click', e => {
+      if (didDrag) { e.stopPropagation(); e.preventDefault(); didDrag = false; }
+    }, true);
+  }
+
+  function startNextWordRound() {
+    const remaining = getDailyRemaining();
+    wordSession.queue = [...remaining];
+    renderWordCard();
+  }
+
+  function showBatchUnlock(batchNum) {
+    const newWords = getBatchWords(batchNum);
+    document.getElementById('word-content').innerHTML = `
+      <div class="batch-unlock-screen">
+        <div style="font-size:64px;margin-bottom:16px;">🎉</div>
+        <div class="batch-unlock-title">${batchNum}차 배치 해금!</div>
+        <div class="batch-unlock-sub">새 단어 <strong>${newWords.length}개</strong>가 추가됐어!</div>
+        <div class="batch-unlock-list">
+          ${newWords.slice(0, 6).map(w => `<span class="batch-word-tag">${w.jp}</span>`).join('')}
+          ${newWords.length > 6 ? `<span class="batch-word-tag">+${newWords.length - 6}개</span>` : ''}
+        </div>
+        <button class="btn btn-primary" onclick="startBatchStudy()">바로 시작하기</button>
+      </div>`;
+  }
+
+  function startBatchStudy() {
+    wordSession.round = 1;
+    wordSession.doneInRound = 0;
+    wordSession.queue = shuffle([...getUnlockedWords()]);
+    renderWordCard();
+  }
+
+  // ===========================
+  // ===== 문법 탭 (N5) =====
+  // ===========================
+
+  const GRAMMAR_PARTS = [
+    {
+      num: 1, pattern: '~です', title: '명사 + です', meaning: '~입니다',
+      exp: '명사 뒤에 <strong>です</strong>를 붙이면 "~입니다". 가장 기본적인 표현이야.',
+      examples: [
+        { jp: 'すしです', kr: '초밥입니다' },
+        { jp: 'がくせいです', kr: '학생입니다' },
+        { jp: 'にほんごです', kr: '일본어입니다' },
+      ],
+      quiz: [
+        { q: '"선생님입니다"를 일본어로?', choices: ['せんせいです','せんせいですか','せんせいでした'], correct: 0 },
+        { q: '빈칸 채우기: がくせい___', choices: ['です','ですか','じゃありません'], correct: 0 },
+      ]
+    },
+    {
+      num: 2, pattern: '~じゃありません', title: '명사 + じゃありません', meaning: '~이/가 아닙니다',
+      exp: '<strong>じゃありません</strong>은 です의 부정형. "~이/가 아닙니다"라는 뜻이야.',
+      examples: [
+        { jp: 'すしじゃありません', kr: '초밥이 아닙니다' },
+        { jp: 'バスじゃありません', kr: '버스가 아닙니다' },
+        { jp: 'がくせいじゃありません', kr: '학생이 아닙니다' },
+      ],
+      quiz: [
+        { q: '"버스가 아닙니다"를 일본어로?', choices: ['バスじゃありません','バスです','バスですか'], correct: 0 },
+        { q: '부정 표현은?', choices: ['じゃありません','です','ですか'], correct: 0 },
+      ]
+    },
+    {
+      num: 3, pattern: '~ですか？', title: '명사 + ですか？', meaning: '~입니까?',
+      exp: '문장 끝에 <strong>ですか</strong>를 붙이면 의문문이 돼. 억양을 올려서 발음해봐.',
+      examples: [
+        { jp: 'これはすしですか', kr: '이것은 초밥입니까?' },
+        { jp: 'がくせいですか', kr: '학생입니까?' },
+        { jp: 'タクシーですか', kr: '택시입니까?' },
+      ],
+      quiz: [
+        { q: '"학생입니까?"를 일본어로?', choices: ['がくせいですか','がくせいです','がくせいでした'], correct: 0 },
+        { q: '의문문을 만들 때 붙이는 표현은?', choices: ['ですか','です','でした'], correct: 0 },
+      ]
+    },
+    {
+      num: 4, pattern: '~でした / ~でしたか？', title: '명사 + でした', meaning: '~이었습니다 (과거)',
+      exp: '<strong>でした</strong>는 です의 과거형. "~이었습니다". <strong>でしたか</strong>는 과거 의문형이야.',
+      examples: [
+        { jp: 'がくせいでした', kr: '학생이었습니다' },
+        { jp: 'すしでした', kr: '초밥이었습니다' },
+        { jp: 'タクシーでしたか', kr: '택시였습니까?' },
+      ],
+      quiz: [
+        { q: '"학생이었습니다"를 일본어로?', choices: ['がくせいでした','がくせいです','がくせいでしたか'], correct: 0 },
+        { q: 'です의 과거형은?', choices: ['でした','ですか','じゃありません'], correct: 0 },
+      ]
+    },
+    {
+      num: 5, pattern: '~があります・~がいます', title: 'あります・います', meaning: '~이/가 있습니다',
+      exp: '사물·식물 → <strong>あります</strong> / 사람·동물 → <strong>います</strong>. 구분해서 기억해봐!',
+      examples: [
+        { jp: 'ほんがあります', kr: '책이 있습니다' },
+        { jp: 'ねこがいます', kr: '고양이가 있습니다' },
+        { jp: 'おかねがありません', kr: '돈이 없습니다' },
+      ],
+      quiz: [
+        { q: '"고양이가 있습니다" → 사람/동물이니까?', choices: ['ねこがいます','ねこがあります','ねこです'], correct: 0 },
+        { q: '"책이 없습니다"를 일본어로?', choices: ['ほんがありません','ほんがいません','ほんです'], correct: 0 },
+      ]
+    },
+    {
+      num: 6, pattern: 'い형용사 + です', title: 'い형용사 현재형', meaning: '~합니다',
+      exp: 'い로 끝나는 형용사를 <strong>い형용사</strong>라고 해. 그대로 です를 붙이면 돼.',
+      examples: [
+        { jp: 'おいしいです', kr: '맛있습니다' },
+        { jp: 'たかいです', kr: '비쌉니다' },
+        { jp: 'おおきいです', kr: '큽니다' },
+      ],
+      quiz: [
+        { q: '"맛있습니다"를 일본어로?', choices: ['おいしいです','おいしです','おいしくないです'], correct: 0 },
+        { q: 'い형용사의 특징은?', choices: ['い로 끝난다','な로 끝난다','す로 끝난다'], correct: 0 },
+      ]
+    },
+    {
+      num: 7, pattern: 'い형용사 + くありません', title: 'い형용사 부정형', meaning: '~하지 않습니다',
+      exp: 'い형용사 부정은 어미 <strong>い → く</strong>로 바꾸고 <strong>ありません</strong> 붙여. い를 떼고 くありません!',
+      examples: [
+        { jp: 'おいしくありません', kr: '맛있지 않습니다' },
+        { jp: 'たかくありません', kr: '비싸지 않습니다' },
+        { jp: 'さむくありません', kr: '춥지 않습니다' },
+      ],
+      quiz: [
+        { q: 'おいしい의 부정형은?', choices: ['おいしくありません','おいしじゃありません','おいしないです'], correct: 0 },
+        { q: 'たかい → 부정형?', choices: ['たかくありません','たかじゃありません','たかくです'], correct: 0 },
+      ]
+    },
+    {
+      num: 8, pattern: 'い형용사 + かったです', title: 'い형용사 과거형', meaning: '~했습니다',
+      exp: 'い형용사 과거는 어미 <strong>い → かった</strong>로 바꿔. おいしい → おいしかった!',
+      examples: [
+        { jp: 'おいしかったです', kr: '맛있었습니다' },
+        { jp: 'たかかったです', kr: '비쌌습니다' },
+        { jp: 'さむかったです', kr: '추웠습니다' },
+      ],
+      quiz: [
+        { q: 'おいしい의 과거형은?', choices: ['おいしかったです','おいしでした','おいしいでした'], correct: 0 },
+        { q: 'さむい → 과거형?', choices: ['さむかったです','さむでした','さむくなかったです'], correct: 0 },
+      ]
+    },
+    {
+      num: 9, pattern: 'い형용사 + 명사', title: 'い형용사로 명사 수식', meaning: '~한 명사',
+      exp: 'い형용사는 그대로 명사 앞에 붙이면 돼. おいしい + ラーメン = おいしいラーメン',
+      examples: [
+        { jp: 'おいしいラーメンです', kr: '맛있는 라면입니다' },
+        { jp: 'たかいくるまです', kr: '비싼 자동차입니다' },
+        { jp: 'おおきいいぬです', kr: '큰 개입니다' },
+      ],
+      quiz: [
+        { q: '"맛있는 라면"을 일본어로?', choices: ['おいしいラーメン','おいしラーメン','おいしなラーメン'], correct: 0 },
+        { q: '"큰 집"을 일본어로?', choices: ['おおきいいえ','おおきくいえ','おおきいな'], correct: 0 },
+      ]
+    },
+    {
+      num: 10, pattern: 'な형용사 + です', title: 'な형용사 현재형', meaning: '~합니다',
+      exp: '<strong>な형용사</strong>는 きれい、しずか、かんたん 같은 것들. です 앞에 직접 붙여.',
+      examples: [
+        { jp: 'きれいです', kr: '예쁩니다' },
+        { jp: 'しずかです', kr: '조용합니다' },
+        { jp: 'かんたんです', kr: '간단합니다' },
+      ],
+      quiz: [
+        { q: '"조용합니다"를 일본어로?', choices: ['しずかです','しずかくです','しずかなです'], correct: 0 },
+        { q: 'な형용사에 속하는 것은?', choices: ['きれい','おいしい','たかい'], correct: 0 },
+      ]
+    },
+    {
+      num: 11, pattern: 'な형용사 + じゃありません', title: 'な형용사 부정형', meaning: '~하지 않습니다',
+      exp: 'な형용사 부정은 <strong>じゃありません</strong>. い형용사 부정(くありません)과 달라!',
+      examples: [
+        { jp: 'きれいじゃありません', kr: '예쁘지 않습니다' },
+        { jp: 'しずかじゃありません', kr: '조용하지 않습니다' },
+        { jp: 'かんたんじゃありません', kr: '간단하지 않습니다' },
+      ],
+      quiz: [
+        { q: 'きれい의 부정형은?', choices: ['きれいじゃありません','きれいくありません','きれいないです'], correct: 0 },
+        { q: 'な형용사 부정에 쓰는 표현은?', choices: ['じゃありません','くありません','ではないです'], correct: 0 },
+      ]
+    },
+    {
+      num: 12, pattern: 'な형용사 + な + 명사', title: 'な형용사로 명사 수식', meaning: '~한 명사',
+      exp: 'な형용사로 명사를 수식할 때는 사이에 <strong>な</strong>를 넣어야 해. 이게 포인트!',
+      examples: [
+        { jp: 'きれいなひとです', kr: '예쁜 사람입니다' },
+        { jp: 'しずかなまちです', kr: '조용한 마을입니다' },
+        { jp: 'かんたんなにほんごです', kr: '간단한 일본어입니다' },
+      ],
+      quiz: [
+        { q: '"예쁜 사람"을 일본어로?', choices: ['きれいなひと','きれいひと','きれいのひと'], correct: 0 },
+        { q: 'な형용사 + 명사 사이에 뭘 넣어?', choices: ['な','の','を'], correct: 0 },
+      ]
+    },
+    {
+      num: 13, pattern: '~を + 동사', title: '조사 を (목적어)', meaning: '~을/를',
+      exp: '<strong>を(오)</strong>는 목적어 표시 조사. "~을/를 ~하다" 형태로 써.',
+      examples: [
+        { jp: 'すしをたべます', kr: '초밥을 먹습니다' },
+        { jp: 'みずをのみます', kr: '물을 마십니다' },
+        { jp: 'ほんをよみます', kr: '책을 읽습니다' },
+      ],
+      quiz: [
+        { q: '"책을 읽습니다"를 일본어로?', choices: ['ほんをよみます','ほんがよみます','ほんはよみます'], correct: 0 },
+        { q: '"~을/를"에 해당하는 조사는?', choices: ['を','は','が'], correct: 0 },
+      ]
+    },
+    {
+      num: 14, pattern: '~は + 주제', title: '조사 は (주제)', meaning: '~은/는',
+      exp: '<strong>は(와)</strong>는 문장의 주제를 나타내. "~은/는"이라는 뜻이야.',
+      examples: [
+        { jp: 'わたしはがくせいです', kr: '저는 학생입니다' },
+        { jp: 'これはすしです', kr: '이것은 초밥입니다' },
+        { jp: 'あれはタクシーですか', kr: '저것은 택시입니까?' },
+      ],
+      quiz: [
+        { q: '"저는 학생입니다"를 일본어로?', choices: ['わたしはがくせいです','わたしがくせいです','わたしをがくせいです'], correct: 0 },
+        { q: '"~은/는"에 해당하는 조사는?', choices: ['は','を','が'], correct: 0 },
+      ]
+    },
+    {
+      num: 15, pattern: '~に行きます・来ます', title: '조사 に (방향·장소)', meaning: '~에 가다/오다',
+      exp: '<strong>に</strong>는 방향이나 목적지를 나타내. "~에 가다/오다" 형태로 자주 써.',
+      examples: [
+        { jp: 'がっこうにいきます', kr: '학교에 갑니다' },
+        { jp: 'にほんにきました', kr: '일본에 왔습니다' },
+        { jp: 'うちにかえります', kr: '집에 돌아갑니다' },
+      ],
+      quiz: [
+        { q: '"학교에 갑니다"를 일본어로?', choices: ['がっこうにいきます','がっこうでいきます','がっこうをいきます'], correct: 0 },
+        { q: '방향을 나타내는 조사는?', choices: ['に','で','を'], correct: 0 },
+      ]
+    },
+    {
+      num: 16, pattern: '~で + 동사', title: '조사 で (장소·수단)', meaning: '~에서 / ~으로',
+      exp: '<strong>で</strong>는 행동이 일어나는 장소나 수단을 나타내. "~에서", "~으로".',
+      examples: [
+        { jp: 'がっこうでべんきょうします', kr: '학교에서 공부합니다' },
+        { jp: 'でんしゃでいきます', kr: '전철로 갑니다' },
+        { jp: 'にほんごではなします', kr: '일본어로 말합니다' },
+      ],
+      quiz: [
+        { q: '"학교에서 공부합니다"를 일본어로?', choices: ['がっこうでべんきょうします','がっこうにべんきょうします','がっこうをべんきょうします'], correct: 0 },
+        { q: 'に와 で의 차이: "~에서 행동"은?', choices: ['で','に','を'], correct: 0 },
+      ]
+    },
+    {
+      num: 17, pattern: '~てください', title: '~てください', meaning: '~해 주세요',
+      exp: '동사 て형 + <strong>ください</strong> = "~해 주세요". 정중한 부탁 표현이야.',
+      examples: [
+        { jp: 'たべてください', kr: '먹어 주세요' },
+        { jp: 'みてください', kr: '봐 주세요' },
+        { jp: 'まってください', kr: '기다려 주세요' },
+      ],
+      quiz: [
+        { q: '"기다려 주세요"를 일본어로?', choices: ['まってください','まちてください','まつください'], correct: 0 },
+        { q: '"봐 주세요"를 일본어로?', choices: ['みてください','みるください','みください'], correct: 0 },
+      ]
+    },
+    {
+      num: 18, pattern: '~ています', title: '~ています', meaning: '~하고 있습니다 (진행)',
+      exp: '동사 て형 + <strong>います</strong> = 지금 ~하고 있는 상태. 영어 -ing와 비슷해.',
+      examples: [
+        { jp: 'たべています', kr: '먹고 있습니다' },
+        { jp: 'はなしています', kr: '이야기하고 있습니다' },
+        { jp: 'べんきょうしています', kr: '공부하고 있습니다' },
+      ],
+      quiz: [
+        { q: '"공부하고 있습니다"를 일본어로?', choices: ['べんきょうしています','べんきょうします','べんきょうしました'], correct: 0 },
+        { q: '진행형을 만드는 표현은?', choices: ['ています','てください','てした'], correct: 0 },
+      ]
+    },
+    {
+      num: 19, pattern: '~ました / ~ませんでした', title: '동사 과거형', meaning: '~했습니다 / ~하지 않았습니다',
+      exp: 'ます → <strong>ました</strong>(과거), ません → <strong>ませんでした</strong>(과거 부정).',
+      examples: [
+        { jp: 'たべました', kr: '먹었습니다' },
+        { jp: 'いきました', kr: '갔습니다' },
+        { jp: 'たべませんでした', kr: '먹지 않았습니다' },
+      ],
+      quiz: [
+        { q: '"갔습니다"를 일본어로?', choices: ['いきました','いきます','いきませんでした'], correct: 0 },
+        { q: '"먹지 않았습니다"를 일본어로?', choices: ['たべませんでした','たべませんです','たべなかったです'], correct: 0 },
+      ]
+    },
+    {
+      num: 20, pattern: '~ませんか・~ましょう', title: '권유 표현', meaning: '~하지 않겠어요? / ~합시다',
+      exp: '<strong>ませんか</strong> = "~하지 않겠어요?" (부드러운 권유) / <strong>ましょう</strong> = "~합시다" (함께 하자)',
+      examples: [
+        { jp: 'いっしょにたべませんか', kr: '같이 먹지 않겠어요?' },
+        { jp: 'いきましょう', kr: '갑시다' },
+        { jp: 'やすみましょう', kr: '쉽시다' },
+      ],
+      quiz: [
+        { q: '"갑시다"를 일본어로?', choices: ['いきましょう','いきませんか','いきます'], correct: 0 },
+        { q: '"같이 먹지 않겠어요?"를 일본어로?', choices: ['いっしょにたべませんか','いっしょにたべましょう','いっしょにたべます'], correct: 0 },
+      ]
+    },
+    {
+      num: 21, pattern: '~たいです', title: '~たいです', meaning: '~하고 싶습니다',
+      exp: 'ます형에서 ます를 빼고 <strong>たいです</strong>를 붙여. いきます → いき + たいです = いきたいです.',
+      examples: [
+        { jp: 'たべたいです', kr: '먹고 싶습니다' },
+        { jp: 'にほんにいきたいです', kr: '일본에 가고 싶습니다' },
+        { jp: 'みたいです', kr: '보고 싶습니다' },
+      ],
+      quiz: [
+        { q: '"먹고 싶습니다"를 일본어로?', choices: ['たべたいです','たべほしいです','たべたくです'], correct: 0 },
+        { q: '"일본에 가고 싶습니다"를 일본어로?', choices: ['にほんにいきたいです','にほんにいきたくないです','にほんにいきましょう'], correct: 0 },
+      ]
+    },
+    {
+      num: 22, pattern: '~ないでください', title: '~ないでください', meaning: '~하지 마세요',
+      exp: '동사 ない형 + <strong>でください</strong> = "~하지 마세요". 금지 표현이야.',
+      examples: [
+        { jp: 'たべないでください', kr: '먹지 마세요' },
+        { jp: 'はなさないでください', kr: '말하지 마세요' },
+        { jp: 'はいらないでください', kr: '들어오지 마세요' },
+      ],
+      quiz: [
+        { q: '"먹지 마세요"를 일본어로?', choices: ['たべないでください','たべてください','たべません'], correct: 0 },
+        { q: '금지 표현 만드는 방법은?', choices: ['ない형+でください','て형+ください','ます형+ません'], correct: 0 },
+      ]
+    },
+    {
+      num: 23, pattern: '~から・~まで', title: '조사 から・まで', meaning: '~부터 / ~까지',
+      exp: '<strong>から</strong> = ~부터(시작), <strong>まで</strong> = ~까지(끝). 함께 쓰는 경우가 많아.',
+      examples: [
+        { jp: 'くじからごじまでです', kr: '9시부터 5시까지입니다' },
+        { jp: 'えきからあるきます', kr: '역에서부터 걷습니다' },
+        { jp: 'にほんからきました', kr: '일본에서 왔습니다' },
+      ],
+      quiz: [
+        { q: '"9시부터"를 일본어로?', choices: ['くじから','くじまで','くじに'], correct: 0 },
+        { q: '"역까지"를 일본어로?', choices: ['えきまで','えきから','えきに'], correct: 0 },
+      ]
+    },
+    {
+      num: 24, pattern: '~と一緒に・~と', title: '조사 と (함께·열거)', meaning: '~와/과 / ~와 함께',
+      exp: '<strong>と</strong> = "~와/과", "~와 함께". 사람이나 사물을 나열하거나 함께 행동할 때 써.',
+      examples: [
+        { jp: 'ともだちとたべます', kr: '친구와 먹습니다' },
+        { jp: 'すしとさしみがすきです', kr: '초밥과 회를 좋아합니다' },
+        { jp: 'かぞくといきます', kr: '가족과 갑니다' },
+      ],
+      quiz: [
+        { q: '"친구와 갑니다"를 일본어로?', choices: ['ともだちといきます','ともだちにいきます','ともだちでいきます'], correct: 0 },
+        { q: '"~와 함께"에 해당하는 조사는?', choices: ['と','に','で'], correct: 0 },
+      ]
+    },
+    {
+      num: 25, pattern: '~が好きです・~が上手です', title: 'が + 감정·능력', meaning: '~을/를 좋아합니다 / ~을/를 잘합니다',
+      exp: '<strong>が好きです</strong> = "~을 좋아한다", <strong>が上手です</strong> = "~을 잘한다". が를 쓰는 게 포인트!',
+      examples: [
+        { jp: 'すしがすきです', kr: '초밥을 좋아합니다' },
+        { jp: 'にほんごがじょうずです', kr: '일본어를 잘합니다' },
+        { jp: 'うたがすきじゃありません', kr: '노래를 좋아하지 않습니다' },
+      ],
+      quiz: [
+        { q: '"초밥을 좋아합니다"를 일본어로?', choices: ['すしがすきです','すしをすきです','すしはすきです'], correct: 0 },
+        { q: '"일본어를 잘합니다"를 일본어로?', choices: ['にほんごがじょうずです','にほんごをじょうずです','にほんごはじょうずです'], correct: 0 },
+      ]
+    },
+    {
+      num: 26, pattern: '~の~', title: '조사 の (소유·소속)', meaning: '~의',
+      exp: '<strong>の</strong>는 소유나 소속을 나타내는 조사. "A의 B" = A + の + B. 가장 많이 쓰이는 조사 중 하나야.',
+      examples: [
+        { jp: 'わたしのほんです', kr: '제 책입니다' },
+        { jp: 'にほんごのせんせいです', kr: '일본어 선생님입니다' },
+        { jp: 'ともだちのくるまです', kr: '친구의 자동차입니다' },
+      ],
+      quiz: [
+        { q: '"제 책입니다"를 일본어로?', choices: ['わたしのほんです','わたしはほんです','わたしがほんです'], correct: 0 },
+        { q: '"~의"에 해당하는 조사는?', choices: ['の','は','が'], correct: 0 },
+      ]
+    },
+    {
+      num: 27, pattern: '~も', title: '조사 も (도·도 역시)', meaning: '~도',
+      exp: '<strong>も</strong>는 "~도"라는 뜻. は 대신 も를 쓰면 "나도, 이것도" 처럼 추가·동일함을 나타내.',
+      examples: [
+        { jp: 'わたしもがくせいです', kr: '저도 학생입니다' },
+        { jp: 'これもおいしいです', kr: '이것도 맛있습니다' },
+        { jp: 'やまださんもきます', kr: '야마다 씨도 옵니다' },
+      ],
+      quiz: [
+        { q: '"저도 학생입니다"를 일본어로?', choices: ['わたしもがくせいです','わたしはがくせいです','わたしがくせいも'], correct: 0 },
+        { q: '"~도"에 해당하는 조사는?', choices: ['も','は','が'], correct: 0 },
+      ]
+    },
+    {
+      num: 28, pattern: '疑問詞 なに・どこ・いつ・だれ', title: '의문사 4종 세트', meaning: '뭐 / 어디 / 언제 / 누구',
+      exp: '<strong>なに</strong>(뭐), <strong>どこ</strong>(어디), <strong>いつ</strong>(언제), <strong>だれ</strong>(누구). ですか와 함께 쓰면 질문 완성!',
+      examples: [
+        { jp: 'これはなんですか', kr: '이것은 뭐예요?' },
+        { jp: 'どこにいきますか', kr: '어디에 가요?' },
+        { jp: 'いつきますか', kr: '언제 와요?' },
+      ],
+      quiz: [
+        { q: '"어디에 가요?"를 일본어로?', choices: ['どこにいきますか','なににいきますか','だれにいきますか'], correct: 0 },
+        { q: '"이것은 뭐예요?"를 일본어로?', choices: ['これはなんですか','これはどこですか','これはだれですか'], correct: 0 },
+      ]
+    },
+    {
+      num: 29, pattern: '동사 ます형 현재/부정', title: '동사 ます형 기초', meaning: '~합니다 / ~하지 않습니다',
+      exp: '동사의 정중한 표현. 현재/미래 = <strong>～ます</strong>, 부정 = <strong>～ません</strong>. たべる→たべます, いく→いきます!',
+      examples: [
+        { jp: 'たべます', kr: '먹습니다' },
+        { jp: 'たべません', kr: '먹지 않습니다' },
+        { jp: 'いきます', kr: '갑니다' },
+      ],
+      quiz: [
+        { q: '"먹지 않습니다"를 일본어로?', choices: ['たべません','たべます','たべませんでした'], correct: 0 },
+        { q: 'ます형 부정은?', choices: ['～ません','～ました','～ましょう'], correct: 0 },
+      ]
+    },
+  ];
+  // 문법 진행 상태
+  const grammarState = {
+    part: null,
+    step: 'learn',   // 'learn' | 'quiz'
+    quizIdx: 0,
+    correctCount: 0,
+  };
+
+  function getGrammarDone() {
+    return JSON.parse(localStorage.getItem('grammar_done') || '[]');
+  }
+
+  function setGrammarDone(num) {
+    const done = getGrammarDone();
+    if (!done.includes(num)) { done.push(num); localStorage.setItem('grammar_done', JSON.stringify(done)); }
+  }
+
+  function renderGrammarList() {
+    const done = getGrammarDone();
+    let html = '<p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;">N5 기초 문법 · 29 PART</p><div class="scenario-list">';
+    GRAMMAR_PARTS.forEach((p, i) => {
+      const isDone = done.includes(p.num);
+      const isLocked = i > 0 && !done.includes(GRAMMAR_PARTS[i - 1].num);
+      const cls = isDone ? 'done' : '';
+      const icon = isDone ? '✅' : isLocked ? '🔒' : '→';
+      html += `
+        <div class="scenario-card ${cls}" onclick="${isLocked ? '' : `startGrammarPart(${p.num})`}" style="${isLocked ? 'opacity:0.45;cursor:not-allowed' : ''}">
+          <div style="font-size:16px;font-weight:900;color:var(--primary);min-width:28px;text-align:center">${p.num}</div>
+          <div class="scenario-info">
+            <div class="scenario-title">${p.pattern}</div>
+            <div class="scenario-desc">${p.meaning}</div>
+          </div>
+          <span class="scenario-arrow">${icon}</span>
+        </div>`;
+    });
+    html += '</div>';
+    document.getElementById('conv-content').innerHTML = html;
+  }
+
+  function startGrammarPart(num) {
+    grammarState.part = GRAMMAR_PARTS.find(p => p.num === num);
+    grammarState.step = 'learn';
+    grammarState.quizIdx = 0;
+    grammarState.correctCount = 0;
+    renderGrammarLearn();
+  }
+
+  function renderGrammarLearn() {
+    const p = grammarState.part;
+    let exHtml = p.examples.map(e => `
+      <div style="background:var(--surface2);border-radius:12px;padding:14px 16px;margin-bottom:8px;">
+        <div style="font-size:20px;font-weight:700;">${e.jp}</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">${kanaToRomaji(e.jp)}</div>
+        <div style="font-size:15px;color:var(--text);margin-top:6px;">${e.kr}</div>
+      </div>`).join('');
+
+    document.getElementById('conv-content').innerHTML = `
+      <div class="conv-header">
+        <button class="conv-back" onclick="renderGrammarList()">←</button>
+        <span class="conv-title">PART ${p.num} · ${p.pattern}</span>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:22px;font-weight:900;color:var(--primary);margin-bottom:4px;">${p.pattern}</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:10px;">${p.title} — ${p.meaning}</div>
+        <p style="font-size:15px;line-height:1.7;color:var(--text-sub);">${p.exp}</p>
+      </div>
+      <p class="section-title" style="margin-bottom:8px;">예문</p>
+      ${exHtml}
+      <button class="btn btn-primary" style="margin-top:8px;" onclick="startGrammarQuiz()">퀴즈 풀기 →</button>`;
+  }
+
+  function startGrammarQuiz() {
+    grammarState.step = 'quiz';
+    grammarState.quizIdx = 0;
+    grammarState.correctCount = 0;
+    renderGrammarQuiz();
+  }
+
+  function renderGrammarQuiz() {
+    const p = grammarState.part;
+    const q = p.quiz[grammarState.quizIdx];
+    const total = p.quiz.length;
+
+    // 보기 셔플
+    const correctText = q.choices[q.correct];
+    const shuffled = [...q.choices].sort(() => Math.random() - 0.5);
+    const shuffledCorrectIdx = shuffled.indexOf(correctText);
+    grammarState.shuffledCorrect = shuffledCorrectIdx;
+    grammarState.shuffledChoices = shuffled;
+
+    let choicesHtml = shuffled.map((c, i) => `
+      <button class="conv-choice" id="gq-${i}" onclick="answerGrammar(${i})">
+        <span class="choice-jp">${c}</span>
+      </button>`).join('');
+
+    document.getElementById('conv-content').innerHTML = `
+      <div class="conv-header">
+        <button class="conv-back" onclick="renderGrammarLearn()">←</button>
+        <span class="conv-title">PART ${p.num} · 퀴즈 ${grammarState.quizIdx + 1}/${total}</span>
+      </div>
+      <div class="quiz-progress-bar-wrap" style="margin-bottom:20px;">
+        <div class="quiz-progress-bar-fill" style="width:${grammarState.quizIdx / total * 100}%"></div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px 20px;margin-bottom:16px;">
+        <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;">PART ${p.num} · ${p.pattern}</div>
+        <div style="font-size:19px;font-weight:700;line-height:1.6;">${q.q}</div>
+      </div>
+      <div class="conv-choices">${choicesHtml}</div>`;
+  }
+
+  function answerGrammar(idx) {
+    const p = grammarState.part;
+    const correctIdx = grammarState.shuffledCorrect;
+    const isCorrect = idx === correctIdx;
+
+    for (let i = 0; i < grammarState.shuffledChoices.length; i++) {
+      const btn = document.getElementById('gq-' + i);
+      if (!btn) continue;
+      btn.disabled = true;
+      if (i === correctIdx) btn.classList.add('correct');
+      else if (i === idx && !isCorrect) btn.classList.add('wrong');
+    }
+
+    if (isCorrect) { grammarState.correctCount++; addXP(20); showPopup('correct', 20); }
+    else { showPopup('wrong', 0); }
+
+    grammarState.quizIdx++;
+    setTimeout(() => {
+      if (grammarState.quizIdx >= p.quiz.length) renderGrammarResult();
+      else renderGrammarQuiz();
+    }, 900);
+  }
+
+  function renderGrammarResult() {
+    const p = grammarState.part;
+    const total = p.quiz.length;
+    const correct = grammarState.correctCount;
+    const allCorrect = correct === total;
+    const emoji = allCorrect ? '🏆' : correct > 0 ? '🌟' : '💪';
+
+    if (allCorrect) {
+      setGrammarDone(p.num);
+      state.missionConv = Math.min(state.missionConv + 1, 1);
+      saveState(); updateUI();
+    }
+
+    const next = GRAMMAR_PARTS.find(x => x.num === p.num + 1);
+    const nextBtn = allCorrect && next
+      ? `<button class="btn btn-primary" style="margin-bottom:10px" onclick="startGrammarPart(${next.num})">다음 PART ${next.num} →</button>`
+      : `<button class="btn btn-primary" style="margin-bottom:10px" onclick="startGrammarQuiz()">다시 풀기</button>`;
+
+    document.getElementById('conv-content').innerHTML = `
+      <div class="conv-result">
+        <div style="font-size:56px;margin-bottom:12px;">${emoji}</div>
+        <div style="font-size:22px;font-weight:700;margin-bottom:8px;">PART ${p.num} ${allCorrect ? '완료!' : '아쉬워!'}</div>
+        <div style="font-size:15px;color:var(--text-sub);margin-bottom:4px;">${correct} / ${total} 정답</div>
+        ${allCorrect
+          ? `<div style="font-size:15px;color:var(--correct);font-weight:700;margin-bottom:20px;">다음 PART가 열렸어! 🎉</div>`
+          : `<div style="font-size:14px;color:var(--text-sub);margin-bottom:20px;">전부 맞혀야 다음 PART가 열려</div>`}
+        ${nextBtn}
+        <button class="btn btn-outline" onclick="renderGrammarList()">목록으로</button>
+      </div>`;
+  }
+
+  // 문법 탭 초기화
+  renderGrammarList();
+
+  // ===== 초기화 =====
+  updateUI();
+
+  // ===== PWA 서비스워커 =====
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

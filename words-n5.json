@@ -1,0 +1,4491 @@
+[
+  {
+    "jp": "たべる",
+    "kanji": "食べる",
+    "kr": "먹다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "のむ",
+    "kanji": "飲む",
+    "kr": "마시다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "みる",
+    "kanji": "見る",
+    "kr": "보다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "きく",
+    "kanji": "聞く",
+    "kr": "듣다, 묻다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いく",
+    "kanji": "行く",
+    "kr": "가다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "くる",
+    "kanji": "来る",
+    "kr": "오다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "かえる",
+    "kanji": "帰る",
+    "kr": "돌아가다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "する",
+    "kr": "하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "よむ",
+    "kanji": "読む",
+    "kr": "읽다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "かく",
+    "kanji": "書く",
+    "kr": "쓰다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "はなす",
+    "kanji": "話す",
+    "kr": "말하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おきる",
+    "kanji": "起きる",
+    "kr": "일어나다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ねる",
+    "kanji": "寝る",
+    "kr": "자다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "かう",
+    "kanji": "買う",
+    "kr": "사다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あう",
+    "kanji": "会う",
+    "kr": "만나다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "まつ",
+    "kanji": "待つ",
+    "kr": "기다리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おしえる",
+    "kanji": "教える",
+    "kr": "가르치다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "わかる",
+    "kanji": "分かる",
+    "kr": "알다, 이해하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ある",
+    "kr": "있다 (사물)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いる",
+    "kr": "있다 (사람·동물)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "はいる",
+    "kanji": "入る",
+    "kr": "들어가다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "でる",
+    "kanji": "出る",
+    "kr": "나오다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "つくる",
+    "kanji": "作る",
+    "kr": "만들다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いう",
+    "kanji": "言う",
+    "kr": "말하다, ~라고 하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "なる",
+    "kr": "되다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "もつ",
+    "kanji": "持つ",
+    "kr": "가지다, 들다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "とる",
+    "kanji": "取る",
+    "kr": "잡다, 찍다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "わすれる",
+    "kanji": "忘れる",
+    "kr": "잊다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おぼえる",
+    "kanji": "覚える",
+    "kr": "기억하다, 외우다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おもう",
+    "kanji": "思う",
+    "kr": "생각하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おおきい",
+    "kanji": "大きい",
+    "kr": "크다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ちいさい",
+    "kanji": "小さい",
+    "kr": "작다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "たかい",
+    "kanji": "高い",
+    "kr": "높다, 비싸다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "やすい",
+    "kanji": "安い",
+    "kr": "싸다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あたらしい",
+    "kanji": "新しい",
+    "kr": "새롭다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ふるい",
+    "kanji": "古い",
+    "kr": "오래되다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いい",
+    "kr": "좋다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "わるい",
+    "kanji": "悪い",
+    "kr": "나쁘다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あつい",
+    "kanji": "暑い",
+    "kr": "덥다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "さむい",
+    "kanji": "寒い",
+    "kr": "춥다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おいしい",
+    "kr": "맛있다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おもしろい",
+    "kanji": "面白い",
+    "kr": "재미있다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "むずかしい",
+    "kanji": "難しい",
+    "kr": "어렵다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "やさしい",
+    "kanji": "易しい",
+    "kr": "쉽다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "かわいい",
+    "kr": "귀엽다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "きれいな",
+    "kr": "예쁘다, 깨끗하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "しずかな",
+    "kanji": "静かな",
+    "kr": "조용하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "にぎやかな",
+    "kanji": "賑やかな",
+    "kr": "시끌벅적하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あかい",
+    "kanji": "赤い",
+    "kr": "빨갛다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あおい",
+    "kanji": "青い",
+    "kr": "파랗다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "しろい",
+    "kanji": "白い",
+    "kr": "하얗다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "くろい",
+    "kanji": "黒い",
+    "kr": "까맣다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "きいろい",
+    "kanji": "黄色い",
+    "kr": "노랗다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "たのしい",
+    "kanji": "楽しい",
+    "kr": "즐겁다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いそがしい",
+    "kanji": "忙しい",
+    "kr": "바쁘다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ひと",
+    "kanji": "人",
+    "kr": "사람",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "こども",
+    "kanji": "子ども",
+    "kr": "아이",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "せんせい",
+    "kanji": "先生",
+    "kr": "선생님",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "がくせい",
+    "kanji": "学生",
+    "kr": "학생",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ともだち",
+    "kanji": "友だち",
+    "kr": "친구",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いぬ",
+    "kanji": "犬",
+    "kr": "개",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ねこ",
+    "kanji": "猫",
+    "kr": "고양이",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "とり",
+    "kanji": "鳥",
+    "kr": "새",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "さかな",
+    "kanji": "魚",
+    "kr": "물고기",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "やま",
+    "kanji": "山",
+    "kr": "산",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "かわ",
+    "kanji": "川",
+    "kr": "강",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "うみ",
+    "kanji": "海",
+    "kr": "바다",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "そら",
+    "kanji": "空",
+    "kr": "하늘",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あめ",
+    "kanji": "雨",
+    "kr": "비",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ゆき",
+    "kanji": "雪",
+    "kr": "눈",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "はな",
+    "kanji": "花",
+    "kr": "꽃",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "き",
+    "kanji": "木",
+    "kr": "나무",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いえ",
+    "kanji": "家",
+    "kr": "집",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "へや",
+    "kanji": "部屋",
+    "kr": "방",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "がっこう",
+    "kanji": "学校",
+    "kr": "학교",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "びょういん",
+    "kanji": "病院",
+    "kr": "병원",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "えき",
+    "kanji": "駅",
+    "kr": "역",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "くるま",
+    "kanji": "車",
+    "kr": "자동차",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "でんしゃ",
+    "kanji": "電車",
+    "kr": "전철",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ほん",
+    "kanji": "本",
+    "kr": "책",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おかね",
+    "kanji": "お金",
+    "kr": "돈",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "しごと",
+    "kanji": "仕事",
+    "kr": "일, 직업",
+    "category": "명사",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "みず",
+    "kanji": "水",
+    "kr": "물",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "おちゃ",
+    "kanji": "お茶",
+    "kr": "녹차, 차",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "コーヒー",
+    "kr": "커피",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ごはん",
+    "kanji": "ご飯",
+    "kr": "밥",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "パン",
+    "kr": "빵",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "にく",
+    "kanji": "肉",
+    "kr": "고기",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "やさい",
+    "kanji": "野菜",
+    "kr": "채소",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "たまご",
+    "kanji": "卵",
+    "kr": "달걀",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "きょう",
+    "kanji": "今日",
+    "kr": "오늘",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あした",
+    "kanji": "明日",
+    "kr": "내일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "きのう",
+    "kanji": "昨日",
+    "kr": "어제",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あさ",
+    "kanji": "朝",
+    "kr": "아침",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ひる",
+    "kanji": "昼",
+    "kr": "낮",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "よる",
+    "kanji": "夜",
+    "kr": "밤",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "いま",
+    "kanji": "今",
+    "kr": "지금",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "まいにち",
+    "kanji": "毎日",
+    "kr": "매일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "ことし",
+    "kanji": "今年",
+    "kr": "올해",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "とき",
+    "kanji": "時",
+    "kr": "때, 시간",
+    "category": "시간",
+    "level": "N5",
+    "batch": 1
+  },
+  {
+    "jp": "あける",
+    "kanji": "開ける",
+    "kr": "열다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "しめる",
+    "kanji": "閉める",
+    "kr": "닫다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "けす",
+    "kanji": "消す",
+    "kr": "끄다, 지우다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "つける",
+    "kanji": "点ける",
+    "kr": "켜다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "だす",
+    "kanji": "出す",
+    "kr": "내다, 제출하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いれる",
+    "kanji": "入れる",
+    "kr": "넣다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おく",
+    "kanji": "置く",
+    "kr": "놓다, 두다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あそぶ",
+    "kanji": "遊ぶ",
+    "kr": "놀다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "やすむ",
+    "kanji": "休む",
+    "kr": "쉬다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はたらく",
+    "kanji": "働く",
+    "kr": "일하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "のる",
+    "kanji": "乗る",
+    "kr": "타다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おりる",
+    "kanji": "降りる",
+    "kr": "내리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あるく",
+    "kanji": "歩く",
+    "kr": "걷다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はしる",
+    "kanji": "走る",
+    "kr": "달리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "もらう",
+    "kr": "받다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あげる",
+    "kanji": "上げる",
+    "kr": "주다 (남에게)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "くれる",
+    "kr": "주다 (나에게)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かりる",
+    "kanji": "借りる",
+    "kr": "빌리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かえす",
+    "kanji": "返す",
+    "kr": "돌려주다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "しる",
+    "kanji": "知る",
+    "kr": "알다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "みせる",
+    "kanji": "見せる",
+    "kr": "보여주다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "よぶ",
+    "kanji": "呼ぶ",
+    "kr": "부르다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "つかう",
+    "kanji": "使う",
+    "kr": "사용하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "きる",
+    "kanji": "切る",
+    "kr": "자르다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あらう",
+    "kanji": "洗う",
+    "kr": "씻다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ひろい",
+    "kanji": "広い",
+    "kr": "넓다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "せまい",
+    "kanji": "狭い",
+    "kr": "좁다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おもい",
+    "kanji": "重い",
+    "kr": "무겁다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かるい",
+    "kanji": "軽い",
+    "kr": "가볍다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はやい",
+    "kanji": "速い",
+    "kr": "빠르다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おそい",
+    "kanji": "遅い",
+    "kr": "느리다, 늦다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あかるい",
+    "kanji": "明るい",
+    "kr": "밝다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "くらい",
+    "kanji": "暗い",
+    "kr": "어둡다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "うるさい",
+    "kr": "시끄럽다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かなしい",
+    "kanji": "悲しい",
+    "kr": "슬프다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "こわい",
+    "kanji": "怖い",
+    "kr": "무섭다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いたい",
+    "kanji": "痛い",
+    "kr": "아프다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "つめたい",
+    "kanji": "冷たい",
+    "kr": "차갑다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あつい",
+    "kanji": "熱い",
+    "kr": "뜨겁다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "からい",
+    "kanji": "辛い",
+    "kr": "맵다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あまい",
+    "kanji": "甘い",
+    "kr": "달다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "げんきな",
+    "kanji": "元気な",
+    "kr": "건강하다, 활발하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "べんりな",
+    "kanji": "便利な",
+    "kr": "편리하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "しんせつな",
+    "kanji": "親切な",
+    "kr": "친절하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "きらいな",
+    "kanji": "嫌いな",
+    "kr": "싫어하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "わたし",
+    "kanji": "私",
+    "kr": "나, 저",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かぞく",
+    "kanji": "家族",
+    "kr": "가족",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おとうさん",
+    "kanji": "お父さん",
+    "kr": "아버지",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おかあさん",
+    "kanji": "お母さん",
+    "kr": "어머니",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ちち",
+    "kanji": "父",
+    "kr": "아버지 (자신의)",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はは",
+    "kanji": "母",
+    "kr": "어머니 (자신의)",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あに",
+    "kanji": "兄",
+    "kr": "오빠, 형",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あね",
+    "kanji": "姉",
+    "kr": "언니, 누나",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おとうと",
+    "kanji": "弟",
+    "kr": "남동생",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いもうと",
+    "kanji": "妹",
+    "kr": "여동생",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おじいさん",
+    "kr": "할아버지",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おばあさん",
+    "kr": "할머니",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あたま",
+    "kanji": "頭",
+    "kr": "머리",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かお",
+    "kanji": "顔",
+    "kr": "얼굴",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "め",
+    "kanji": "目",
+    "kr": "눈",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はな",
+    "kanji": "鼻",
+    "kr": "코",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "くち",
+    "kanji": "口",
+    "kr": "입",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "みみ",
+    "kanji": "耳",
+    "kr": "귀",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "て",
+    "kanji": "手",
+    "kr": "손",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あし",
+    "kanji": "足",
+    "kr": "발, 다리",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "みせ",
+    "kanji": "店",
+    "kr": "가게",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "レストラン",
+    "kr": "레스토랑",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "こうえん",
+    "kanji": "公園",
+    "kr": "공원",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "としょかん",
+    "kanji": "図書館",
+    "kr": "도서관",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ぎんこう",
+    "kanji": "銀行",
+    "kr": "은행",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "トイレ",
+    "kr": "화장실",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "にわ",
+    "kanji": "庭",
+    "kr": "정원",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "だいどころ",
+    "kanji": "台所",
+    "kr": "부엌",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "スーパー",
+    "kr": "슈퍼마켓",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ゆうびんきょく",
+    "kanji": "郵便局",
+    "kr": "우체국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かばん",
+    "kanji": "鞄",
+    "kr": "가방",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "さいふ",
+    "kanji": "財布",
+    "kr": "지갑",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "テレビ",
+    "kr": "TV",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "でんわ",
+    "kanji": "電話",
+    "kr": "전화",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かさ",
+    "kanji": "傘",
+    "kr": "우산",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "とけい",
+    "kanji": "時計",
+    "kr": "시계",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "めがね",
+    "kanji": "眼鏡",
+    "kr": "안경",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "つくえ",
+    "kanji": "机",
+    "kr": "책상",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いす",
+    "kanji": "椅子",
+    "kr": "의자",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "まど",
+    "kanji": "窓",
+    "kr": "창문",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "くだもの",
+    "kanji": "果物",
+    "kr": "과일",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "リンゴ",
+    "kr": "사과",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "バナナ",
+    "kr": "바나나",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ラーメン",
+    "kr": "라면",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おにぎり",
+    "kr": "주먹밥",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ぎゅうにゅう",
+    "kanji": "牛乳",
+    "kr": "우유",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ジュース",
+    "kr": "주스",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おかし",
+    "kanji": "お菓子",
+    "kr": "과자",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おととい",
+    "kr": "그저께",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あさって",
+    "kr": "모레",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "らいしゅう",
+    "kanji": "来週",
+    "kr": "다음 주",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "せんしゅう",
+    "kanji": "先週",
+    "kr": "지난 주",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "まいあさ",
+    "kanji": "毎朝",
+    "kr": "매일 아침",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごご",
+    "kanji": "午後",
+    "kr": "오후",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごぜん",
+    "kanji": "午前",
+    "kr": "오전",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "とても",
+    "kr": "매우, 아주",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "すごく",
+    "kr": "굉장히",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "あまり",
+    "kr": "별로 (부정문에 사용)",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ぜんぜん",
+    "kanji": "全然",
+    "kr": "전혀 (부정문에 사용)",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "もう",
+    "kr": "이미, 벌써",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "まだ",
+    "kr": "아직",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "また",
+    "kr": "또, 다시",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いつも",
+    "kr": "항상",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "よく",
+    "kr": "자주, 잘",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "すこし",
+    "kanji": "少し",
+    "kr": "조금",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "たくさん",
+    "kr": "많이",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "たいてい",
+    "kr": "대체로",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ときどき",
+    "kanji": "時々",
+    "kr": "때때로",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はやく",
+    "kanji": "早く",
+    "kr": "빨리",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ゆっくり",
+    "kr": "천천히",
+    "category": "부사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おはようございます",
+    "kr": "안녕하세요 (아침)",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "こんにちは",
+    "kr": "안녕하세요 (낮)",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "こんばんは",
+    "kr": "안녕하세요 (저녁)",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おやすみなさい",
+    "kr": "안녕히 주무세요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ありがとうございます",
+    "kr": "감사합니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "すみません",
+    "kr": "실례합니다, 저기요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごめんなさい",
+    "kr": "미안합니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はじめまして",
+    "kr": "처음 뵙겠습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いただきます",
+    "kr": "잘 먹겠습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごちそうさまでした",
+    "kr": "잘 먹었습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いってきます",
+    "kr": "다녀오겠습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ただいま",
+    "kr": "다녀왔습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "おかえり",
+    "kr": "잘 다녀왔어",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "よろしくおねがいします",
+    "kr": "잘 부탁드립니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "どうぞ",
+    "kr": "어서요, 여기요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "でかける",
+    "kanji": "出かける",
+    "kr": "외출하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "おくる",
+    "kanji": "送る",
+    "kr": "보내다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "みがく",
+    "kanji": "磨く",
+    "kr": "닦다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きがえる",
+    "kanji": "着替える",
+    "kr": "갈아입다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "おす",
+    "kanji": "押す",
+    "kr": "누르다, 밀다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ひく",
+    "kanji": "引く",
+    "kr": "당기다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "おとす",
+    "kanji": "落とす",
+    "kr": "떨어뜨리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ひろう",
+    "kanji": "拾う",
+    "kr": "줍다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "とまる",
+    "kanji": "止まる",
+    "kr": "멈추다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きめる",
+    "kanji": "決める",
+    "kr": "결정하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かんがえる",
+    "kanji": "考える",
+    "kr": "생각하다, 고민하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "なおす",
+    "kanji": "直す",
+    "kr": "고치다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "さがす",
+    "kanji": "探す",
+    "kr": "찾다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "みつける",
+    "kanji": "見つける",
+    "kr": "발견하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "えらぶ",
+    "kanji": "選ぶ",
+    "kr": "고르다, 선택하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かす",
+    "kanji": "貸す",
+    "kr": "빌려주다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うたう",
+    "kanji": "歌う",
+    "kr": "노래하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "おどる",
+    "kanji": "踊る",
+    "kr": "춤추다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "なく",
+    "kanji": "泣く",
+    "kr": "울다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "わらう",
+    "kanji": "笑う",
+    "kr": "웃다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "こまる",
+    "kanji": "困る",
+    "kr": "곤란하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "たすける",
+    "kanji": "助ける",
+    "kr": "돕다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きる",
+    "kanji": "着る",
+    "kr": "입다 (상의)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "はく",
+    "kr": "신다, 입다 (하의·신발)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かぶる",
+    "kr": "쓰다 (모자)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "おわる",
+    "kanji": "終わる",
+    "kr": "끝나다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "はじまる",
+    "kanji": "始まる",
+    "kr": "시작되다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "りょうりする",
+    "kanji": "料理する",
+    "kr": "요리하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "そうじする",
+    "kanji": "掃除する",
+    "kr": "청소하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かいものする",
+    "kanji": "買い物する",
+    "kr": "쇼핑하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "りょこうする",
+    "kanji": "旅行する",
+    "kr": "여행하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うんどうする",
+    "kanji": "運動する",
+    "kr": "운동하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "べんきょうする",
+    "kanji": "勉強する",
+    "kr": "공부하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "れんしゅうする",
+    "kanji": "練習する",
+    "kr": "연습하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "でんわする",
+    "kanji": "電話する",
+    "kr": "전화하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ながい",
+    "kanji": "長い",
+    "kr": "길다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "みじかい",
+    "kanji": "短い",
+    "kr": "짧다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "つよい",
+    "kanji": "強い",
+    "kr": "강하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "よわい",
+    "kanji": "弱い",
+    "kr": "약하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ちかい",
+    "kanji": "近い",
+    "kr": "가깝다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "とおい",
+    "kanji": "遠い",
+    "kr": "멀다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "わかい",
+    "kanji": "若い",
+    "kr": "젊다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うれしい",
+    "kr": "기쁘다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "さびしい",
+    "kanji": "寂しい",
+    "kr": "외롭다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ねむい",
+    "kanji": "眠い",
+    "kr": "졸리다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あぶない",
+    "kanji": "危ない",
+    "kr": "위험하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "すばらしい",
+    "kr": "훌륭하다, 멋지다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "たいせつな",
+    "kanji": "大切な",
+    "kr": "소중하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ゆうめいな",
+    "kanji": "有名な",
+    "kr": "유명하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ひまな",
+    "kanji": "暇な",
+    "kr": "한가하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "たいへんな",
+    "kanji": "大変な",
+    "kr": "힘들다, 큰일이다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "やさしい",
+    "kanji": "優しい",
+    "kr": "상냥하다, 친절하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きびしい",
+    "kanji": "厳しい",
+    "kr": "엄격하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "にがい",
+    "kanji": "苦い",
+    "kr": "쓰다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あたたかい",
+    "kanji": "暖かい",
+    "kr": "따뜻하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "これ",
+    "kr": "이것",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "それ",
+    "kr": "그것",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あれ",
+    "kr": "저것",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "どれ",
+    "kr": "어느 것",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ここ",
+    "kr": "여기",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "そこ",
+    "kr": "거기",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あそこ",
+    "kr": "저기",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うえ",
+    "kanji": "上",
+    "kr": "위",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "した",
+    "kanji": "下",
+    "kr": "아래",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "なか",
+    "kanji": "中",
+    "kr": "안, 가운데",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "そと",
+    "kanji": "外",
+    "kr": "밖",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "まえ",
+    "kanji": "前",
+    "kr": "앞",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うしろ",
+    "kanji": "後ろ",
+    "kr": "뒤",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "みぎ",
+    "kanji": "右",
+    "kr": "오른쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ひだり",
+    "kanji": "左",
+    "kr": "왼쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "となり",
+    "kanji": "隣",
+    "kr": "옆, 이웃",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ちかく",
+    "kanji": "近く",
+    "kr": "근처",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あいだ",
+    "kanji": "間",
+    "kr": "사이",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "むこう",
+    "kanji": "向こう",
+    "kr": "저쪽, 건너편",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "まわり",
+    "kanji": "周り",
+    "kr": "주위",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "バス",
+    "kr": "버스",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "タクシー",
+    "kr": "택시",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ちかてつ",
+    "kanji": "地下鉄",
+    "kr": "지하철",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ひこうき",
+    "kanji": "飛行機",
+    "kr": "비행기",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ふね",
+    "kanji": "船",
+    "kr": "배",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "じてんしゃ",
+    "kanji": "自転車",
+    "kr": "자전거",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "くうこう",
+    "kanji": "空港",
+    "kr": "공항",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "みち",
+    "kanji": "道",
+    "kr": "길",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かど",
+    "kanji": "角",
+    "kr": "모퉁이",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しんごう",
+    "kanji": "信号",
+    "kr": "신호등",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "はし",
+    "kanji": "橋",
+    "kr": "다리",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "こうさてん",
+    "kanji": "交差点",
+    "kr": "교차로",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "てんき",
+    "kanji": "天気",
+    "kr": "날씨",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "はれ",
+    "kanji": "晴れ",
+    "kr": "맑음",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "くもり",
+    "kanji": "曇り",
+    "kr": "흐림",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かぜ",
+    "kanji": "風",
+    "kr": "바람",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きせつ",
+    "kanji": "季節",
+    "kr": "계절",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "はる",
+    "kanji": "春",
+    "kr": "봄",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "なつ",
+    "kanji": "夏",
+    "kr": "여름",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "あき",
+    "kanji": "秋",
+    "kr": "가을",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ふゆ",
+    "kanji": "冬",
+    "kr": "겨울",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きおん",
+    "kanji": "気温",
+    "kr": "기온",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "じゅぎょう",
+    "kanji": "授業",
+    "kr": "수업",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しゅくだい",
+    "kanji": "宿題",
+    "kr": "숙제",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しけん",
+    "kanji": "試験",
+    "kr": "시험",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きょうしつ",
+    "kanji": "教室",
+    "kr": "교실",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "にほんご",
+    "kanji": "日本語",
+    "kr": "일본어",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "えいご",
+    "kanji": "英語",
+    "kr": "영어",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かんこくご",
+    "kanji": "韓国語",
+    "kr": "한국어",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かいしゃ",
+    "kanji": "会社",
+    "kr": "회사",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かいぎ",
+    "kanji": "会議",
+    "kr": "회의",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ホテル",
+    "kr": "호텔",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "デパート",
+    "kr": "백화점",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "コンビニ",
+    "kr": "편의점",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "びじゅつかん",
+    "kanji": "美術館",
+    "kr": "미술관",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "こうばん",
+    "kanji": "交番",
+    "kr": "파출소",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "やっきょく",
+    "kanji": "薬局",
+    "kr": "약국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "すし",
+    "kanji": "寿司",
+    "kr": "초밥",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "さしみ",
+    "kanji": "刺身",
+    "kr": "회 (생선회)",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うどん",
+    "kr": "우동",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "そば",
+    "kr": "소바 (메밀국수)",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "てんぷら",
+    "kanji": "天ぷら",
+    "kr": "튀김",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ケーキ",
+    "kr": "케이크",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "アイスクリーム",
+    "kr": "아이스크림",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ビール",
+    "kr": "맥주",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しお",
+    "kanji": "塩",
+    "kr": "소금",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しょうゆ",
+    "kanji": "醤油",
+    "kr": "간장",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "こんしゅう",
+    "kanji": "今週",
+    "kr": "이번 주",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "こんげつ",
+    "kanji": "今月",
+    "kr": "이번 달",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "らいげつ",
+    "kanji": "来月",
+    "kr": "다음 달",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "せんげつ",
+    "kanji": "先月",
+    "kr": "지난 달",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "らいねん",
+    "kanji": "来年",
+    "kr": "내년",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きょねん",
+    "kanji": "去年",
+    "kr": "작년",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "まいばん",
+    "kanji": "毎晩",
+    "kr": "매일 저녁",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しゅうまつ",
+    "kanji": "週末",
+    "kr": "주말",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "へいじつ",
+    "kanji": "平日",
+    "kr": "평일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "たんじょうび",
+    "kanji": "誕生日",
+    "kr": "생일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ぜひ",
+    "kr": "꼭, 반드시",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きっと",
+    "kr": "틀림없이, 분명히",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "もちろん",
+    "kr": "물론",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "たぶん",
+    "kr": "아마",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ほんとうに",
+    "kanji": "本当に",
+    "kr": "정말로",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "だいたい",
+    "kr": "대략, 거의",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ちょっと",
+    "kr": "잠깐, 조금",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "もっと",
+    "kr": "더",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "いちばん",
+    "kanji": "一番",
+    "kr": "가장, 제일",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "いっしょに",
+    "kanji": "一緒に",
+    "kr": "함께, 같이",
+    "category": "부사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うごく",
+    "kanji": "動く",
+    "kr": "움직이다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あつまる",
+    "kanji": "集まる",
+    "kr": "모이다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "わかれる",
+    "kanji": "別れる",
+    "kr": "헤어지다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かける",
+    "kanji": "掛ける",
+    "kr": "걸다, 전화하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "たてる",
+    "kanji": "建てる",
+    "kr": "세우다, 짓다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こわす",
+    "kanji": "壊す",
+    "kr": "부수다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "なおる",
+    "kanji": "直る",
+    "kr": "고쳐지다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かわる",
+    "kanji": "変わる",
+    "kr": "바뀌다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かえる",
+    "kanji": "変える",
+    "kr": "바꾸다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "つづける",
+    "kanji": "続ける",
+    "kr": "계속하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "やめる",
+    "kr": "그만두다, 멈추다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "はじめる",
+    "kanji": "始める",
+    "kr": "시작하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おわる",
+    "kanji": "終わる",
+    "kr": "끝나다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "たつ",
+    "kanji": "立つ",
+    "kr": "서다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "すわる",
+    "kanji": "座る",
+    "kr": "앉다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ならぶ",
+    "kanji": "並ぶ",
+    "kr": "줄 서다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "まわる",
+    "kanji": "回る",
+    "kr": "돌다, 돌아다니다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "とぶ",
+    "kanji": "飛ぶ",
+    "kr": "날다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "およぐ",
+    "kanji": "泳ぐ",
+    "kr": "수영하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "のぼる",
+    "kanji": "登る",
+    "kr": "오르다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おりる",
+    "kanji": "降りる",
+    "kr": "내려오다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "うる",
+    "kanji": "売る",
+    "kr": "팔다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かかる",
+    "kr": "걸리다 (시간·돈)",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "できる",
+    "kr": "할 수 있다, 완성되다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "みえる",
+    "kanji": "見える",
+    "kr": "보이다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きこえる",
+    "kanji": "聞こえる",
+    "kr": "들리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "よろこぶ",
+    "kanji": "喜ぶ",
+    "kr": "기뻐하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かつ",
+    "kanji": "勝つ",
+    "kr": "이기다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "まける",
+    "kanji": "負ける",
+    "kr": "지다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "とめる",
+    "kanji": "止める",
+    "kr": "멈추다, 세우다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あびる",
+    "kanji": "浴びる",
+    "kr": "샤워하다, 뒤집어쓰다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きがつく",
+    "kanji": "気がつく",
+    "kr": "깨닫다, 알아차리다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こたえる",
+    "kanji": "答える",
+    "kr": "대답하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しつもんする",
+    "kanji": "質問する",
+    "kr": "질문하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "せつめいする",
+    "kanji": "説明する",
+    "kr": "설명하다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "すずしい",
+    "kanji": "涼しい",
+    "kr": "시원하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あたたかい",
+    "kanji": "温かい",
+    "kr": "따뜻하다 (음식·마음)",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ふかい",
+    "kanji": "深い",
+    "kr": "깊다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あさい",
+    "kanji": "浅い",
+    "kr": "얕다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ふとい",
+    "kanji": "太い",
+    "kr": "굵다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ほそい",
+    "kanji": "細い",
+    "kr": "가늘다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かたい",
+    "kanji": "硬い",
+    "kr": "딱딱하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "やわらかい",
+    "kr": "부드럽다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おかしい",
+    "kr": "이상하다, 웃기다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ただしい",
+    "kanji": "正しい",
+    "kr": "올바르다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "まずい",
+    "kr": "맛없다, 곤란하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "すっぱい",
+    "kr": "시다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しょっぱい",
+    "kr": "짜다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "だいじょうぶな",
+    "kr": "괜찮다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "すてきな",
+    "kr": "멋지다, 훌륭하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ふべんな",
+    "kanji": "不便な",
+    "kr": "불편하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "たいくつな",
+    "kanji": "退屈な",
+    "kr": "지루하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "むりな",
+    "kanji": "無理な",
+    "kr": "무리이다, 불가능하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "じゆうな",
+    "kanji": "自由な",
+    "kr": "자유롭다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "へんな",
+    "kanji": "変な",
+    "kr": "이상하다",
+    "category": "형용사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ふく",
+    "kanji": "服",
+    "kr": "옷",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "シャツ",
+    "kr": "셔츠",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ズボン",
+    "kr": "바지",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "スカート",
+    "kr": "치마",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "くつ",
+    "kanji": "靴",
+    "kr": "신발",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ぼうし",
+    "kanji": "帽子",
+    "kr": "모자",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "コート",
+    "kr": "코트",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "セーター",
+    "kr": "스웨터",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "くつした",
+    "kanji": "靴下",
+    "kr": "양말",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "てぶくろ",
+    "kanji": "手袋",
+    "kr": "장갑",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "マフラー",
+    "kr": "목도리",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ネクタイ",
+    "kr": "넥타이",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "からだ",
+    "kanji": "体",
+    "kr": "몸",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "は",
+    "kanji": "歯",
+    "kr": "이, 치아",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かみ",
+    "kanji": "髪",
+    "kr": "머리카락",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ゆび",
+    "kanji": "指",
+    "kr": "손가락",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "せなか",
+    "kanji": "背中",
+    "kr": "등",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おなか",
+    "kr": "배",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こし",
+    "kanji": "腰",
+    "kr": "허리",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "のど",
+    "kr": "목구멍",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "スマホ",
+    "kr": "스마트폰",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "パソコン",
+    "kr": "컴퓨터",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "カメラ",
+    "kr": "카메라",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ドア",
+    "kr": "문",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かべ",
+    "kanji": "壁",
+    "kr": "벽",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ゆか",
+    "kanji": "床",
+    "kr": "바닥",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "てんじょう",
+    "kanji": "天井",
+    "kr": "천장",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かいだん",
+    "kanji": "階段",
+    "kr": "계단",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "エレベーター",
+    "kr": "엘리베이터",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ふとん",
+    "kr": "이불",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "まくら",
+    "kanji": "枕",
+    "kr": "베개",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "テーブル",
+    "kr": "테이블",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "れいぞうこ",
+    "kanji": "冷蔵庫",
+    "kr": "냉장고",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しんぶん",
+    "kanji": "新聞",
+    "kr": "신문",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ざっし",
+    "kanji": "雑誌",
+    "kr": "잡지",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あなた",
+    "kr": "당신, 너",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かれ",
+    "kanji": "彼",
+    "kr": "그, 그 남자",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かのじょ",
+    "kanji": "彼女",
+    "kr": "그녀, 여자친구",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "むすこ",
+    "kanji": "息子",
+    "kr": "아들",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "むすめ",
+    "kanji": "娘",
+    "kr": "딸",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おじさん",
+    "kr": "아저씨, 삼촌",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おばさん",
+    "kr": "아주머니, 이모·고모",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "りょうしん",
+    "kanji": "両親",
+    "kr": "양친, 부모님",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きゃく",
+    "kanji": "客",
+    "kr": "손님",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "となりのひと",
+    "kanji": "隣の人",
+    "kr": "이웃 사람",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "みかん",
+    "kr": "귤",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "いちご",
+    "kr": "딸기",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "スープ",
+    "kr": "수프",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ワイン",
+    "kr": "와인",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "さとう",
+    "kanji": "砂糖",
+    "kr": "설탕",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こむぎこ",
+    "kanji": "小麦粉",
+    "kr": "밀가루",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "りょうり",
+    "kanji": "料理",
+    "kr": "요리",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しょくじ",
+    "kanji": "食事",
+    "kr": "식사",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おめでとうございます",
+    "kr": "축하합니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きをつけて",
+    "kr": "조심하세요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おだいじに",
+    "kr": "몸조리 잘 하세요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しつれいします",
+    "kr": "실례하겠습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "わかりました",
+    "kr": "알겠습니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "そうですね",
+    "kr": "그렇군요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "どうも",
+    "kr": "감사합니다 (가볍게)",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "いってらっしゃい",
+    "kr": "다녀오세요",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おひさしぶりです",
+    "kr": "오랜만입니다",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "またね",
+    "kr": "또 봐",
+    "category": "인사·표현",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "じつは",
+    "kanji": "実は",
+    "kr": "사실은",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "やはり",
+    "kr": "역시",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "なるほど",
+    "kr": "그렇군, 과연",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "だいぶ",
+    "kr": "상당히",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ほとんど",
+    "kr": "거의",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "まず",
+    "kr": "우선, 먼저",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "つぎに",
+    "kanji": "次に",
+    "kr": "다음에",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "そして",
+    "kr": "그리고",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "でも",
+    "kr": "하지만",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "だから",
+    "kr": "그래서",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "この",
+    "kr": "이 (명사 수식)",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "その",
+    "kr": "그 (명사 수식)",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あの",
+    "kr": "저 (명사 수식)",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "どの",
+    "kr": "어느 (명사 수식)",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こちら",
+    "kr": "이쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "そちら",
+    "kr": "그쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あちら",
+    "kr": "저쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "どちら",
+    "kr": "어느 쪽",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "よこ",
+    "kanji": "横",
+    "kr": "옆",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "むかい",
+    "kanji": "向かい",
+    "kr": "맞은편",
+    "category": "위치·지시어",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "にちようび",
+    "kanji": "日曜日",
+    "kr": "일요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "げつようび",
+    "kanji": "月曜日",
+    "kr": "월요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "かようび",
+    "kanji": "火曜日",
+    "kr": "화요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "すいようび",
+    "kanji": "水曜日",
+    "kr": "수요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "もくようび",
+    "kanji": "木曜日",
+    "kr": "목요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "きんようび",
+    "kanji": "金曜日",
+    "kr": "금요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "どようび",
+    "kanji": "土曜日",
+    "kr": "토요일",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "いちがつ",
+    "kanji": "一月",
+    "kr": "1월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "にがつ",
+    "kanji": "二月",
+    "kr": "2월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "さんがつ",
+    "kanji": "三月",
+    "kr": "3월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "しがつ",
+    "kanji": "四月",
+    "kr": "4월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごがつ",
+    "kanji": "五月",
+    "kr": "5월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ろくがつ",
+    "kanji": "六月",
+    "kr": "6월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "しちがつ",
+    "kanji": "七月",
+    "kr": "7월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はちがつ",
+    "kanji": "八月",
+    "kr": "8월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "くがつ",
+    "kanji": "九月",
+    "kr": "9월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "じゅうがつ",
+    "kanji": "十月",
+    "kr": "10월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "じゅういちがつ",
+    "kanji": "十一月",
+    "kr": "11월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "じゅうにがつ",
+    "kanji": "十二月",
+    "kr": "12월",
+    "category": "시간",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "じゅう",
+    "kanji": "十",
+    "kr": "10",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "にじゅう",
+    "kanji": "二十",
+    "kr": "20",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "さんじゅう",
+    "kanji": "三十",
+    "kr": "30",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "よんじゅう",
+    "kanji": "四十",
+    "kr": "40",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ごじゅう",
+    "kanji": "五十",
+    "kr": "50",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ろくじゅう",
+    "kanji": "六十",
+    "kr": "60",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ななじゅう",
+    "kanji": "七十",
+    "kr": "70",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "はちじゅう",
+    "kanji": "八十",
+    "kr": "80",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "きゅうじゅう",
+    "kanji": "九十",
+    "kr": "90",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ひゃく",
+    "kanji": "百",
+    "kr": "100",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "みどり",
+    "kanji": "緑",
+    "kr": "초록색",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "えんぴつ",
+    "kanji": "鉛筆",
+    "kr": "연필",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "けしゴム",
+    "kanji": "消しゴム",
+    "kr": "지우개",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "ノート",
+    "kr": "노트",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "じしょ",
+    "kanji": "辞書",
+    "kr": "사전",
+    "category": "명사",
+    "level": "N5",
+    "batch": 2
+  },
+  {
+    "jp": "せん",
+    "kanji": "千",
+    "kr": "천(1000)",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "まん",
+    "kanji": "万",
+    "kr": "만(10000)",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ぜろ",
+    "kr": "0, 제로",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "カレー",
+    "kr": "카레",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "サンドイッチ",
+    "kr": "샌드위치",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "サラダ",
+    "kr": "샐러드",
+    "category": "음식·음료",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "サッカー",
+    "kr": "축구",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "やきゅう",
+    "kanji": "野球",
+    "kr": "야구",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "テニス",
+    "kr": "테니스",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しゃしんをとる",
+    "kanji": "写真を撮る",
+    "kr": "사진을 찍다",
+    "category": "동사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "にほん",
+    "kanji": "日本",
+    "kr": "일본",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かんこく",
+    "kanji": "韓国",
+    "kr": "한국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "ちゅうごく",
+    "kanji": "中国",
+    "kr": "중국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "アメリカ",
+    "kr": "미국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "イギリス",
+    "kr": "영국",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "いしゃ",
+    "kanji": "医者",
+    "kr": "의사",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "かんごし",
+    "kanji": "看護師",
+    "kr": "간호사",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "きょうし",
+    "kanji": "教師",
+    "kr": "교사, 선생님",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "けいさつ",
+    "kanji": "警察",
+    "kr": "경찰",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "りょうり し",
+    "kanji": "料理師",
+    "kr": "요리사",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "うんてんしゅ",
+    "kanji": "運転手",
+    "kr": "운전기사",
+    "category": "명사",
+    "level": "N5",
+    "batch": 3
+  },
+  {
+    "jp": "しあわせ",
+    "kanji": "幸せ",
+    "kr": "행복",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "こころ",
+    "kanji": "心",
+    "kr": "마음",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きもち",
+    "kanji": "気持ち",
+    "kr": "기분, 느낌",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "あいじょう",
+    "kanji": "愛情",
+    "kr": "애정",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しんぱい",
+    "kanji": "心配",
+    "kr": "걱정",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "びっくり",
+    "kr": "깜짝 놀람",
+    "category": "부사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "げんかん",
+    "kanji": "玄関",
+    "kr": "현관",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "リビング",
+    "kr": "거실",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "しんしつ",
+    "kanji": "寝室",
+    "kr": "침실",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "おふろ",
+    "kanji": "お風呂",
+    "kr": "욕실, 목욕",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "ラジオ",
+    "kr": "라디오",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "てがみ",
+    "kanji": "手紙",
+    "kr": "편지",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "きって",
+    "kanji": "切手",
+    "kr": "우표",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "かぎ",
+    "kanji": "鍵",
+    "kr": "열쇠",
+    "category": "명사",
+    "level": "N5",
+    "batch": 4
+  },
+  {
+    "jp": "じかん",
+    "kanji": "時間",
+    "kr": "시간",
+    "category": "시간",
+    "level": "N5",
+    "batch": 4
+  }
+]
